@@ -264,8 +264,21 @@ public class ImageMorph extends AbstractMorph implements IAnimationProvider, ISy
             this.image.pose.applyTranslate();
         }
 
-        Matrix4d[] transformation = MatrixUtils.getTransformation();
-        Matrix4d translation = transformation[0];
+        Vector3f position = null;
+
+        if (this.billboard)
+        {
+            /* Must be read before parent's rotation gets reverted. It's null when
+             * the camera's matrix can't be inverted */
+            Matrix4d[] transformation = MatrixUtils.getTransformation();
+
+            position = new Vector3f();
+
+            if (transformation != null)
+            {
+                position.set((float) transformation[0].m03, (float) transformation[0].m13, (float) transformation[0].m23);
+            }
+        }
 
         if (this.removeParentScaleRotation)
         {
@@ -274,7 +287,7 @@ public class ImageMorph extends AbstractMorph implements IAnimationProvider, ISy
 
         if (this.billboard)
         {
-            RenderingUtils.glFacingRotation(this.facing, new Vector3f((float) translation.m03, (float) translation.m13, (float) translation.m23));
+            RenderingUtils.glFacingRotation(this.facing, position);
 
             GL11.glRotatef(180.0F, 0.0F, 0.0F, 1.0F);
         }

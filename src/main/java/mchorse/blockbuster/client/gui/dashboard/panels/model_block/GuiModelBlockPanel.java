@@ -1,5 +1,8 @@
 package mchorse.blockbuster.client.gui.dashboard.panels.model_block;
 
+import net.minecraft.world.World;
+import java.lang.ref.WeakReference;
+import mchorse.mclib.client.gui.utils.GuiTheme;
 import mchorse.blockbuster.Blockbuster;
 import mchorse.blockbuster.ClientProxy;
 import mchorse.blockbuster.client.gui.GuiImmersiveEditor;
@@ -81,6 +84,7 @@ public class GuiModelBlockPanel extends GuiBlockbusterPanel
     private AbstractMorph morph;
 
     private boolean opened;
+    private WeakReference<World> lastWorld;
 
     /**
      * Try adding a block position, if it doesn't exist in list already 
@@ -194,6 +198,12 @@ public class GuiModelBlockPanel extends GuiBlockbusterPanel
         this.lightLevel = new GuiTrackpadElement(mc, (value) ->
         {
             this.model.getSettings().setLightValue(value.intValue());
+
+            /* The block could be already removed */
+            if (!(this.model.getWorld().getBlockState(this.model.getPos()).getBlock() instanceof BlockModel))
+            {
+                return;
+            }
 
             this.model.getWorld().setBlockState(this.model.getPos(), this.model.getWorld().getBlockState(this.model.getPos()).withProperty(BlockModel.LIGHT, this.model.getSettings().getLightValue()) , 2);
         });
@@ -314,7 +324,10 @@ public class GuiModelBlockPanel extends GuiBlockbusterPanel
 
     private void afterEditorClose(GuiImmersiveEditor editor)
     {
-        this.model.morph.setDirect(this.morph);
+        if (this.model != null)
+        {
+            this.model.morph.setDirect(this.morph);
+        }
     }
 
     @Override
@@ -329,6 +342,13 @@ public class GuiModelBlockPanel extends GuiBlockbusterPanel
     public void open()
     {
         opened = true;
+
+        /* Stored blocks can't be restored in another world */
+        if (this.lastWorld == null || this.lastWorld.get() != this.mc.world)
+        {
+            this.lastWorld = new WeakReference<World>(this.mc.world);
+            this.old.clear();
+        }
 
         this.updateList();
 
@@ -395,7 +415,10 @@ public class GuiModelBlockPanel extends GuiBlockbusterPanel
             model.copyData(old, false);
         }
 
-        tryAddingBlock(model.getPos());
+        if (model != null)
+        {
+            tryAddingBlock(model.getPos());
+        }
 
         this.updateList();
         this.list.setVisible(false);
@@ -479,7 +502,7 @@ public class GuiModelBlockPanel extends GuiBlockbusterPanel
 
                 int w = Math.max(this.font.getStringWidth(morph.name), this.font.getStringWidth(morph.getDisplayName()));
 
-                Gui.drawRect(x - w / 2 - 3, y - 20, x + w / 2 + 3, y, ColorUtils.HALF_BLACK);
+                Gui.drawRect(x - w / 2 - 3, y - 20, x + w / 2 + 3, y, GuiTheme.pick(GuiTheme.PANEL, ColorUtils.HALF_BLACK));
 
                 this.drawCenteredString(this.font, morph.getDisplayName(), x, y - this.font.FONT_HEIGHT * 2, 0xffffff);
                 this.drawCenteredString(this.font, morph.name, x, y - this.font.FONT_HEIGHT, 0xcccccc);

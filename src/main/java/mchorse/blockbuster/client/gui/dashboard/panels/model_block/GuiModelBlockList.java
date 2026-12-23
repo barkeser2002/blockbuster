@@ -1,5 +1,6 @@
 package mchorse.blockbuster.client.gui.dashboard.panels.model_block;
 
+import mchorse.mclib.client.gui.utils.GuiTheme;
 import mchorse.blockbuster.client.gui.dashboard.panels.GuiBlockList;
 import mchorse.blockbuster.common.tileentity.TileEntityModel;
 import mchorse.mclib.client.gui.framework.GuiBase;
@@ -66,7 +67,7 @@ public class GuiModelBlockList extends GuiBlockList<TileEntityModel>
         BlockPos pos = element.getPos();
         String label = String.format("(%s, %s, %s)", pos.getX(), pos.getY(), pos.getZ());
 
-        this.font.drawStringWithShadow(label, x + 10, y + 6, hover ? 16777120 : 0xffffff);
-        Gui.drawRect(x, y + h - 1, x + this.area.w, y + h, 0x88181818);
+        this.font.drawStringWithShadow(label, x + 10, y + 6, hover ? GuiTheme.pick(GuiTheme.accent(), 16777120) : 0xffffff);
+        Gui.drawRect(x, y + h - 1, x + this.area.w, y + h, GuiTheme.pick(GuiTheme.BORDER, 0x88181818));
     }
 }

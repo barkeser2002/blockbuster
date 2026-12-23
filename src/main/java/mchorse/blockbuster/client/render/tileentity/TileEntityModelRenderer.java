@@ -1,5 +1,6 @@
 package mchorse.blockbuster.client.render.tileentity;
 
+import mchorse.mclib.client.gui.mclib.GuiDashboard;
 import mchorse.blockbuster.Blockbuster;
 import mchorse.blockbuster.client.gui.dashboard.panels.model_block.GuiModelBlockPanel;
 import mchorse.blockbuster.common.tileentity.TileEntityModel;
@@ -211,9 +212,16 @@ public class TileEntityModelRenderer extends TileEntitySpecialRenderer<TileEntit
 
     private void drawAxis(TileEntityModel te)
     {
+        /* The panel exists only in the dashboard, looking for it in every other
+         * screen means going through the whole GUI tree for every block */
+        if (!(Minecraft.getMinecraft().currentScreen instanceof GuiDashboard))
+        {
+            return;
+        }
+
         List<GuiModelBlockPanel> childList = GuiBase.getCurrentChildren(GuiModelBlockPanel.class);
 
-        if (childList == null) return;
+        if (childList == null || childList.isEmpty()) return;
 
         GuiModelBlockPanel modelBlockPanel = childList.get(0);
 

@@ -1,5 +1,6 @@
 package mchorse.blockbuster.client.gui.dashboard.panels;
 
+import mchorse.mclib.client.gui.utils.GuiTheme;
 import mchorse.blockbuster.ClientProxy;
 import mchorse.blockbuster.client.gui.dashboard.GuiBlockbusterPanel;
 import mchorse.blockbuster.client.textures.MipmapTexture;
@@ -173,30 +174,30 @@ public class GuiTextureManagerPanel extends GuiBlockbusterPanel
 
     private void pickRL(ResourceLocation rl)
     {
-        if (this.rl == null)
+        this.linear.toggled(false);
+        this.mipmap.toggled(false);
+        this.rl = null;
+
+        if (rl == null)
         {
-            this.linear.toggled(false);
-            this.mipmap.toggled(false);
+            return;
+        }
+
+        try
+        {
+            this.mc.renderEngine.bindTexture(rl);
+
+            int filter = GL11.glGetTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER);
+
+            boolean mipmap = ReflectionUtils.getTextures(this.mc.renderEngine).get(rl) instanceof MipmapTexture;
+            boolean linear = filter == GL11.GL_LINEAR || filter == GL11.GL_LINEAR_MIPMAP_LINEAR || filter == GL11.GL_LINEAR_MIPMAP_NEAREST;
+
+            this.linear.toggled(linear);
+            this.mipmap.toggled(mipmap);
             this.rl = rl;
         }
-        else
-        {
-            try
-            {
-                this.mc.renderEngine.bindTexture(rl);
-
-                int filter = GL11.glGetTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER);
-
-                boolean mipmap = ReflectionUtils.getTextures(this.mc.renderEngine).get(rl) instanceof MipmapTexture;
-                boolean linear = filter == GL11.GL_LINEAR || filter == GL11.GL_LINEAR_MIPMAP_LINEAR || filter == GL11.GL_LINEAR_MIPMAP_NEAREST;
-
-                this.linear.toggled(linear);
-                this.mipmap.toggled(mipmap);
-                this.rl = rl;
-            }
-            catch (Exception e)
-            {}
-        }
+        catch (Exception e)
+        {}
     }
 
     private void setLinear(boolean linear)
@@ -226,7 +227,12 @@ public class GuiTextureManagerPanel extends GuiBlockbusterPanel
         /* Add or remove mipmap */
         if (mipmap && !mipmapped)
         {
-            GlStateManager.deleteTexture(map.remove(this.rl).getGlTextureId());
+            map.remove(this.rl);
+
+            if (tex != null)
+            {
+                GlStateManager.deleteTexture(tex.getGlTextureId());
+            }
 
             try
             {
@@ -243,7 +249,13 @@ public class GuiTextureManagerPanel extends GuiBlockbusterPanel
         }
         else if (!mipmap && mipmapped)
         {
-            GlStateManager.deleteTexture(map.remove(this.rl).getGlTextureId());
+            map.remove(this.rl);
+
+            if (tex != null)
+            {
+                GlStateManager.deleteTexture(tex.getGlTextureId());
+            }
+
         }
     }
 
@@ -255,10 +267,15 @@ public class GuiTextureManagerPanel extends GuiBlockbusterPanel
         }
 
         Map<ResourceLocation, ITextureObject> map = ReflectionUtils.getTextures(this.mc.renderEngine);
-        GlStateManager.deleteTexture(map.remove(this.rl).getGlTextureId());
+        ITextureObject texture = map.remove(this.rl);
+
+        if (texture != null)
+        {
+            GlStateManager.deleteTexture(texture.getGlTextureId());
+        }
 
         this.textures.list.remove(this.rl);
-        this.textures.list.setIndex(this.textures.list.getIndex() - 1);
+        this.textures.list.setIndex(Math.max(this.textures.list.getIndex() - 1, 0));
         this.pickRL(this.textures.list.getCurrentFirst());
     }
 
@@ -315,7 +332,7 @@ public class GuiTextureManagerPanel extends GuiBlockbusterPanel
     public void draw(GuiContext context)
     {
         this.font.drawString(this.title, this.area.x + 10, this.area.y + 10, 0xffffff);
-        this.font.drawSplitString(this.subtitle, this.area.x + 10, this.area.y + 26, this.area.w - 158, 0xcccccc);
+        this.font.drawSplitString(this.subtitle, this.area.x + 10, this.area.y + 26, this.area.w - 158, GuiTheme.pick(GuiTheme.MUTED, 0xcccccc));
 
         /* Draw preview */
         if (this.rl != null)

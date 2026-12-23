@@ -161,7 +161,8 @@ public class TileEntityModel extends TileEntity implements ITickable, IRenderLas
                 BlockPos pos = this.pos;
                 PacketModifyModelBlock message = new PacketModifyModelBlock(pos, this);
 
-                Dispatcher.DISPATCHER.get().sendToDimension(message, this.world.provider.getDimension());
+                /* Other players receive the block together with its chunk */
+                Dispatcher.DISPATCHER.get().sendToAllTracking(message, new NetworkRegistry.TargetPoint(this.world.provider.getDimension(), pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 0));
             }
 
             this.lastModelUpdate = Scene.lastUpdate;

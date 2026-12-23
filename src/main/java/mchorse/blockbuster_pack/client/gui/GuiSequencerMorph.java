@@ -189,7 +189,7 @@ public class GuiSequencerMorph extends GuiAbstractMorph<SequencerMorph>
                     int index = this.list.getIndex();
 
                     this.list.getList().remove(index);
-                    this.list.setIndex(index - 1);
+                    this.list.setIndex(Math.max(index - 1, 0));
 
                     this.select(this.list.getCurrentFirst());
                     this.list.update();
@@ -679,11 +679,17 @@ public class GuiSequencerMorph extends GuiAbstractMorph<SequencerMorph>
         {
             this.isFrameSkin = false;
 
+            if (this.editor.morphs == null)
+            {
+                return;
+            }
+
             List<OnionSkin> skins = this.editor.morphs.onionSkins;
 
             skins.clear();
+            this.offsetSkin = null;
 
-            if (this.list.isDeselected() || this.morph.isRandom)
+            if (this.morph == null || this.list.isDeselected() || this.list.getList().isEmpty() || this.morph.isRandom)
             {
                 return;
             }
@@ -775,10 +781,11 @@ public class GuiSequencerMorph extends GuiAbstractMorph<SequencerMorph>
                 this.isFrameSkin = current != null;
             }
 
-            if (this.offsetCount.value > 0)
+            SequenceEntry entry = this.list.getList().get(this.morph.reverse ? this.list.getList().size() - 1 : 0);
+
+            if (this.offsetCount.value > 0 && entry.morph != null)
             {
                 double baseMul = 0.0625 * (this.morph.reverse ? -1 : 1);
-                SequenceEntry entry = this.list.getList().get(this.morph.reverse ? this.list.getList().size() - 1 : 0);
                 OnionSkin skin = new OnionSkin()
                         .morph(entry.morph.copy())
                         .color(loopColor.r, loopColor.g, loopColor.b, loopColor.a)
@@ -810,6 +817,12 @@ public class GuiSequencerMorph extends GuiAbstractMorph<SequencerMorph>
                 for (OnionSkin skin : skins)
                 {
                     Frame skinFrame = menu.getFrame(tickMap.get(skin));
+
+                    if (skinFrame == null)
+                    {
+                        continue;
+                    }
+
                     Vec3d pos = new Vec3d(skin.offset.x, skin.offset.y, skin.offset.z);
 
                     pos = pos.rotateYaw((float) -Math.toRadians(hasBodyYaw ? skinFrame.bodyYaw : skinFrame.yaw));

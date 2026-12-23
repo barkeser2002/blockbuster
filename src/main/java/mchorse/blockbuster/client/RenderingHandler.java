@@ -201,7 +201,7 @@ public class RenderingHandler
         
         if (!itemstack.isEmpty() && itemstack.getItem() instanceof ItemGun)
         {
-            GunProps props = NBTUtils.getGunProps(itemstack);
+            GunProps props = NBTUtils.getCachedGunProps(itemstack);
 
             if (props.alwaysArmsShootingPose)
             {

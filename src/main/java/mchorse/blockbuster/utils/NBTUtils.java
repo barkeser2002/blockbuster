@@ -13,6 +13,10 @@ import net.minecraft.util.math.BlockPos;
  */
 public class NBTUtils
 {
+    private static final NBTTagCompound[] GUN_TAGS = new NBTTagCompound[8];
+    private static final GunProps[] GUN_PROPS = new GunProps[8];
+    private static int gunIndex;
+
     public static boolean saveGunProps(ItemStack stack, NBTTagCompound tag)
     {
         if (!(stack.getItem() instanceof ItemGun))
@@ -33,6 +37,43 @@ public class NBTUtils
         }
 
         return false;
+    }
+
+    /**
+     * Get gun properties for reading only. Parsing gun properties creates
+     * every morph of the gun, which is too much to do every frame. The gun's
+     * tag gets replaced every time properties are saved, so same tag means
+     * same properties.
+     */
+    public static GunProps getCachedGunProps(ItemStack stack)
+    {
+        NBTTagCompound tag = stack.getItem() instanceof ItemGun ? stack.getTagCompound() : null;
+
+        if (tag == null || !tag.hasKey("Gun", 10))
+        {
+            return getGunProps(stack);
+        }
+
+        NBTTagCompound gun = tag.getCompoundTag("Gun");
+
+        synchronized (GUN_TAGS)
+        {
+            for (int i = 0; i < GUN_TAGS.length; i++)
+            {
+                if (GUN_TAGS[i] == gun)
+                {
+                    return GUN_PROPS[i];
+                }
+            }
+
+            GunProps props = new GunProps(gun);
+
+            GUN_TAGS[gunIndex] = gun;
+            GUN_PROPS[gunIndex] = props;
+            gunIndex = (gunIndex + 1) % GUN_TAGS.length;
+
+            return props;
+        }
     }
 
     public static GunProps getGunProps(ItemStack stack)

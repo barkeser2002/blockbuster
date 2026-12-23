@@ -1,0 +1,48 @@
+blockbuster.info:
+    actor:
+        playing: "{f}Bu aktör zaten oynuyor!"
+
+    scene:
+        looped: "{f}Sahne artık döngüde!"
+        unlooped: "{f}Sahne artık döngüde değil!"
+
+    commands:
+        load_chunks: "{f}Çizim mesafesindeki bütün chunk'lar yüklendi."
+
+        replace_texture: "{f}%s{f} dokusunun yerine %s{f} dokusu kondu."
+        restore_texture: "{f}%s{f} dokusu eski haline döndü."
+
+        not_loaded: "{f}%s{f} dokusu yüklü değil."
+
+        started_combining: "{f}%s{f} görünüm birleştirilmeye başlandı..."
+        combined: "{f}%s{f} görünümü birleştirildi."
+        finished_combining: "{f}Görünümler birleştirildi!"
+
+    models.loaded: "{f}Sunucudan %s{f} özel model ve %s{f} görünüm alındı."
+
+    record:
+        action: "{f}%s{f}. tick'teki eylem %s{f}, sırası %s{f}, verisi: %s"
+
+        info:
+            |
+                {f}%s{f} adlı oyuncu kaydının bilgileri:
+
+                {7}*{f} Kayıt sürümü: %s
+                {7}*{f} Uzunluğu (tick): %s
+                {7}*{f} Boşaltılmasına kalan tick: %s
+
+        search_type: "{f}%s{f} türündeki eylemler aranıyor:"
+        search_action: "{f}%s{f}. tick'te %s{f}. sırada eylem bulundu."
+        search_action_data: "{f}%s{f}. tick'te %s{f}. sırada eylem bulundu, verisi: %s"
+
+    recording:
+        recording: "%s{f} için zaten kayıt alınıyor."
+        dead: "{f}Oyuncu öldüğü için %s{f} kaydı durduruldu."
+        message: "{f}%s{f} adlı aktörün kaydını başlatmak için %s{f}!"
+        clickhere: buraya tıkla
+
+    action:
+        cancel: "{f}Kayıt iptal edildi."
+
+    damage_control:
+        message: "{f}Bu blok %s{f} sahnesinin hasar kontrolü altında."

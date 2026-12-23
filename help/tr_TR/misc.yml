@@ -1,0 +1,26 @@
+# Kayıt
+blockbuster:
+    parsing:
+        lacks_pose: '"%s" adlı modelde "%s" pozu yok!'
+        lacks_limbs: '"%s" adlı modelde hiç uzuv yok!'
+
+    recording: "Kaydediliyor: {7}%s{r}"
+    "yes": "Evet"
+    "no": "Hayır"
+    morph_error: Model bulunamadı
+    start_recording: "{7}%s{r} kaydı {7}%s{r} içinde başlıyor"
+
+    bye_director_block: Yönetmen blokları kaldırıldı. Bu blok sahneye dönüştürüldü. Artık sahneleri kullan.
+    bye_director_block_guide: "Daha fazla bilgi için "
+    bye_director_block_guide_watch: "bu videoyu izle"
+    bye_register_item: Yönetmen blokları kaldırıldı. Bu eşya artık işe yaramıyor...
+
+    light: ışık %s
+
+# Metamorph
+morph.section.blockbuster: Blockbuster modelleri
+
+morph.category:
+    blockbuster_extra: Blockbuster ek morph'ları
+    blockbuster_structures: Blockbuster yapıları
+    blockbuster_models: Blockbuster modelleri

@@ -28,6 +28,8 @@ public class GifFrameTexture extends AbstractTexture
     {
         this.deleteGlTexture();
 
+        GifLoader.markUsed(this.file.gif);
+
         if (!this.file.exists())
         {
             throw new FileNotFoundException(this.file.getFilePath());

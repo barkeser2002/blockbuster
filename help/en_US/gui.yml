@@ -369,6 +369,7 @@ blockbuster.gui:
         thickness_tooltip: Extrude the image.
         resize_crop: Resize crop
         dimensions: "Size (%spx, %spx)"
+        no_texture: No texture picked...
         offset_x: X coordinate shift
         offset_y: Y coordinate shift
         rotation: Coordinate rotation

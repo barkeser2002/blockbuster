@@ -1,5 +1,6 @@
 package mchorse.blockbuster_pack.client.gui;
 
+import mchorse.blockbuster.client.textures.GifTexture;
 import mchorse.aperture.client.gui.GuiMinemaPanel;
 import mchorse.blockbuster.ClientProxy;
 import mchorse.blockbuster.client.gui.dashboard.panels.model_editor.utils.GuiPoseTransformations;
@@ -99,7 +100,6 @@ public class GuiImageMorph extends GuiAbstractMorph<ImageMorph>
 
         public GuiTexturePicker picker;
         public GuiButtonElement texture;
-        public GuiTrackpadElement scale;
         public GuiToggleElement shaded;
         public GuiToggleElement lighting;
         public GuiToggleElement billboard;
@@ -200,7 +200,7 @@ public class GuiImageMorph extends GuiAbstractMorph<ImageMorph>
 
             column.scroll.opposite = true;
             column.flex().relative(this).w(150).h(1F).column(5).vertical().stretch().scroll().height(20).padding(10);
-            column.add(this.texture, this.scale, this.shaded, this.lighting, this.billboard, this.removeParentScaleRotation, this.facingModeLabel, this.facingMode, Elements.label(IKey.lang("blockbuster.gui.image.crop")));
+            column.add(this.texture, this.shaded, this.lighting, this.billboard, this.removeParentScaleRotation, this.facingModeLabel, this.facingMode, Elements.label(IKey.lang("blockbuster.gui.image.crop")));
             column.add(this.left, this.right, this.top, this.bottom, this.resizeCrop, this.color, this.offsetX, this.offsetY, this.rotation, this.keying, this.thickness, this.shadow);
 
             this.animation = new GuiAnimation(mc, true);
@@ -232,6 +232,7 @@ public class GuiImageMorph extends GuiAbstractMorph<ImageMorph>
             this.color.picker.setColor(morph.color);
             this.offsetX.setValue(morph.offsetX);
             this.offsetY.setValue(morph.offsetY);
+            this.rotation.setValue(morph.rotation);
             this.keying.toggled(morph.keying);
             this.thickness.toggled(morph.thickness);
             this.shadow.toggled(morph.shadow);
@@ -250,10 +251,14 @@ public class GuiImageMorph extends GuiAbstractMorph<ImageMorph>
         @Override
         public void draw(GuiContext context)
         {
-            this.mc.renderEngine.bindTexture(this.morph.texture);
-            int w = this.morph.getWidth();
-            int h = this.morph.getHeight();
-            String label = I18n.format("blockbuster.gui.image.dimensions", w, h);
+            String label = I18n.format("blockbuster.gui.image.no_texture");
+
+            if (this.morph.texture != null)
+            {
+                GifTexture.bindTexture(this.morph.texture, 0, 0);
+
+                label = I18n.format("blockbuster.gui.image.dimensions", this.morph.getWidth(), this.morph.getHeight());
+            }
 
             this.font.drawStringWithShadow(label, this.area.x(0.5F, this.font.getStringWidth(label)), this.area.y + 16, 0xaaaaaa);
 

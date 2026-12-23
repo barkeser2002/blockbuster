@@ -75,7 +75,7 @@ import org.apache.logging.log4j.Logger;
  * of custom models)</li>
  * </ul>
  */
-@Mod(modid = Blockbuster.MOD_ID, name = Blockbuster.MODNAME, version = Blockbuster.VERSION, dependencies = "after:minema@[%MINEMA%,);before:better_lights@[%BETTERLIGHTS%,);before:aperture@[%APERTURE%,);before:emoticons@[%EMOTICONS%,);required-after:metamorph@[%METAMORPH%,);required-after:mclib@[%MCLIB%,);required-after:forge@[14.23.2.2638,)", updateJSON = "https://raw.githubusercontent.com/mchorse/blockbuster/1.12/version.json")
+@Mod(modid = Blockbuster.MOD_ID, name = Blockbuster.MODNAME, version = Blockbuster.VERSION, dependencies = "after:minema@[%MINEMA%,);before:better_lights@[%BETTERLIGHTS%,);before:aperture@[%APERTURE%,);before:emoticons@[%EMOTICONS%,);required-after:metamorph@[%METAMORPH%,);required-after:mclib@[%MCLIB%,);required-after:forge@[14.23.2.2638,)", updateJSON = "https://raw.githubusercontent.com/barkeser2002/blockbuster/1.12/version.json")
 public class Blockbuster
 {
     /* Mod info */
@@ -86,7 +86,7 @@ public class Blockbuster
     @SideOnly(Side.CLIENT)
     public static String WIKI_URL()
     {
-        return langOrDefault("blockbuster.gui.links.wiki", "https://github.com/mchorse/blockbuster/wiki");
+        return langOrDefault("blockbuster.gui.links.wiki", "https://github.com/barkeser2002/blockbuster/wiki");
     }
 
     @SideOnly(Side.CLIENT)
@@ -249,7 +249,7 @@ public class Blockbuster
         chromaSky.clientSide();
         chromaSkyColor = builder.getInt("green_screen_sky_color", 0xff00ff00).colorAlpha();
         chromaSkyColor.clientSide();
-        syncedURLTextureDownload = builder.getBoolean("url_skins_sync_download", true);
+        syncedURLTextureDownload = builder.getBoolean("url_skins_sync_download", false);
         syncedURLTextureDownload.clientSide();
         addUtilityBlocks = builder.getBoolean("add_utility_blocks", false);
         addUtilityBlocks.clientSide();

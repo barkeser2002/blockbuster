@@ -1,5 +1,7 @@
 package mchorse.blockbuster.client.render;
 
+import net.minecraft.client.renderer.texture.TextureMap;
+import mchorse.blockbuster.Blockbuster;
 import java.util.List;
 import java.util.Map;
 
@@ -55,7 +57,17 @@ public class RenderCustomModel extends RenderLivingBase<EntityLivingBase>
     {
         if (lastTexture != null)
         {
-            Minecraft.getMinecraft().renderEngine.bindTexture(lastTexture);
+            try
+            {
+                Minecraft.getMinecraft().renderEngine.bindTexture(lastTexture);
+            }
+            catch (RuntimeException e)
+            {
+                /* Broken texture (deleted or corrupted) must not crash the game */
+                Blockbuster.LOGGER.warn("Couldn't bind texture {}", lastTexture, e);
+
+                lastTexture = TextureMap.LOCATION_MISSING_TEXTURE;
+            }
         }
     }
 

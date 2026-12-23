@@ -1,5 +1,6 @@
 package mchorse.blockbuster.client;
 
+import mchorse.blockbuster.client.textures.GifLoader;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -162,15 +163,7 @@ public class ActorsPack implements IResourcePack
      */
     private void handleGif(ResourceLocation location, GifFolder gif)
     {
-        if (GifProcessThread.THREADS.containsKey(location))
-        {
-            return;
-        }
-
-        new Thread(() ->
-        {
-            Minecraft.getMinecraft().addScheduledTask(() -> GifProcessThread.create(location, gif));
-        }).start();
+        GifLoader.load(location, gif);
     }
 
     /**

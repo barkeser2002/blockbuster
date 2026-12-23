@@ -1,5 +1,6 @@
 package mchorse.blockbuster.client.gui;
 
+import mchorse.mclib.client.gui.utils.GuiTheme;
 import mchorse.blockbuster.client.gui.dashboard.panels.model_editor.utils.GuiPoseTransformations;
 import mchorse.blockbuster.client.render.tileentity.TileEntityGunItemStackRenderer;
 import mchorse.blockbuster.common.GunProps;
@@ -792,7 +793,7 @@ public class GuiGun extends GuiBase
     {
         GuiDraw.drawCustomBackground(0, 0, this.width, this.height);
 
-        Gui.drawRect(0, 0, this.width, 35, ColorUtils.HALF_BLACK);
+        Gui.drawRect(0, 0, this.width, 35, GuiTheme.pick(GuiTheme.HEADER, ColorUtils.HALF_BLACK));
         this.drawGradientRect(0, 35, this.width, 45, ColorUtils.HALF_BLACK, 0);
         this.fontRenderer.drawStringWithShadow(I18n.format("blockbuster.gui.gun.title"), 10, 15, 0xffffffff);
 
@@ -927,7 +928,7 @@ public class GuiGun extends GuiBase
         @Override
         protected void drawBackground(GuiContext context, int x, int y, int w, int h)
         {
-            Gui.drawRect(x, y, x + w, y + h, 0xff080808);
+            Gui.drawRect(x, y, x + w, y + h, GuiTheme.pick(GuiTheme.INPUT, 0xff080808));
         }
     }
 }

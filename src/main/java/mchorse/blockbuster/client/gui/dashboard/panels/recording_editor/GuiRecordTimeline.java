@@ -1,5 +1,6 @@
 package mchorse.blockbuster.client.gui.dashboard.panels.recording_editor;
 
+import mchorse.mclib.client.gui.utils.GuiTheme;
 import mchorse.blockbuster.network.server.recording.actions.ServerHandlerActionsChange;
 import mchorse.blockbuster.recording.actions.Action;
 import mchorse.blockbuster.recording.actions.ActionRegistry;
@@ -1439,8 +1440,8 @@ public class GuiRecordTimeline extends GuiElement
         this.vertical.drag(mouseX, mouseY);
         this.scroll.draw(ColorUtils.HALF_BLACK);
 
-        Gui.drawRect(this.area.ex(), this.area.y, this.area.ex() + 20, this.area.ey(), 0xff222222);
-        Gui.drawRect(this.area.x - 20, this.area.y, this.area.x, this.area.ey(), 0xff222222);
+        Gui.drawRect(this.area.ex(), this.area.y, this.area.ex() + 20, this.area.ey(), GuiTheme.pick(GuiTheme.HEADER, 0xff222222));
+        Gui.drawRect(this.area.x - 20, this.area.y, this.area.x, this.area.ey(), GuiTheme.pick(GuiTheme.HEADER, 0xff222222));
         GuiDraw.drawHorizontalGradientRect(this.area.ex() - 8, this.area.y, this.area.ex(), this.area.ey(), 0, ColorUtils.HALF_BLACK, 0);
         GuiDraw.drawHorizontalGradientRect(this.area.x, this.area.y, this.area.x + 8, this.area.ey(), ColorUtils.HALF_BLACK, 0, 0);
 
@@ -1476,7 +1477,7 @@ public class GuiRecordTimeline extends GuiElement
 
             if (this.fromTick <= i && i <= toTick)
             {
-                Gui.drawRect(x, this.scroll.y, x + w + 1, this.scroll.ey(), 0x440088ff);
+                Gui.drawRect(x, this.scroll.y, x + w + 1, this.scroll.ey(), GuiTheme.withAlpha(McLib.primaryColor.get(), 0x44));
             }
 
             if (i >= 0 && i < count)
@@ -1640,7 +1641,7 @@ public class GuiRecordTimeline extends GuiElement
                 this.areaScrollDy = this.vertical.scroll;
             }
 
-            Gui.drawRect(this.lastLeftX - (this.scroll.scroll - this.areaScrollDx), this.lastLeftY - (this.vertical.scroll - this.areaScrollDy), mouseX, mouseY, 0x440088FF);
+            Gui.drawRect(this.lastLeftX - (this.scroll.scroll - this.areaScrollDx), this.lastLeftY - (this.vertical.scroll - this.areaScrollDy), mouseX, mouseY, GuiTheme.withAlpha(McLib.primaryColor.get(), 0x44));
         }
         else
         {

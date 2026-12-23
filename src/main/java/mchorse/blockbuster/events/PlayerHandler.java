@@ -44,7 +44,10 @@ public class PlayerHandler
     private Function<GunProps, Boolean> rightHandler = (props) -> props.preventRightClick;
     private Function<GunProps, Boolean> attackHandler = (props) -> props.preventEntityAttack;
 
-    private int timer;
+    private static final long STRUCTURE_INTERVAL = 5_050_000_000L;
+
+    private boolean structuresChecked;
+    private long lastStructureCheck;
     private int skinsTimer;
 
     private static NonNullList<ItemStack> mainInventoryBefore = NonNullList.withSize(36, ItemStack.EMPTY);
@@ -104,7 +107,9 @@ public class PlayerHandler
      */
     public static void preventItemPickUp(EntityPlayer player)
     {
-        for (int i = 0; i < player.inventory.mainInventory.size(); i++)
+        int size = Math.min(player.inventory.mainInventory.size(), mainInventoryBefore.size());
+
+        for (int i = 0; i < size; i++)
         {
             ItemStack itemStackNow = player.inventory.mainInventory.get(i);
             ItemStack itemStackBefore = mainInventoryBefore.get(i);
@@ -133,7 +138,15 @@ public class PlayerHandler
      */
     public static void beforeItemStackAdd(InventoryPlayer inventory)
     {
-        for (int i = 0; i < inventory.mainInventory.size(); i++)
+        /* The copy is used only to restore inventory during scene playback */
+        if (!CommonProxy.scenes.hasScenes())
+        {
+            return;
+        }
+
+        int size = Math.min(inventory.mainInventory.size(), mainInventoryBefore.size());
+
+        for (int i = 0; i < size; i++)
         {
             ItemStack copy = inventory.mainInventory.get(i).copy();
 
@@ -148,7 +161,10 @@ public class PlayerHandler
      */
     public static void afterItemStackAdd(InventoryPlayer inventory)
     {
-        preventItemPickUpScenePlayback(inventory);
+        if (CommonProxy.scenes.hasScenes())
+        {
+            preventItemPickUpScenePlayback(inventory);
+        }
     }
 
     private void handle(EntityPlayer player, LivingEvent event, Function<GunProps, Boolean> handler)
@@ -197,14 +213,17 @@ public class PlayerHandler
             }
             else
             {
-                if (this.timer % 100 == 0)
+                /* This event is called for every player, so the interval must
+                 * not depend on the player count */
+                long now = System.nanoTime();
+
+                if (!this.structuresChecked || now - this.lastStructureCheck >= STRUCTURE_INTERVAL)
                 {
+                    this.structuresChecked = true;
+                    this.lastStructureCheck = now;
+
                     StructureMorph.checkStructures();
-
-                    this.timer = 0;
                 }
-
-                this.timer += 1;
             }
 
             return;
@@ -215,10 +234,7 @@ public class PlayerHandler
 
         if (stack.getItem() instanceof ItemGun)
         {
-            ItemGun.decreaseReload(stack, player);
-            ItemGun.decreaseTime(stack, player);
-            ItemGun.checkGunState(stack, player);
-            ItemGun.checkGunReload(stack, player);
+            ItemGun.updateGun(stack, player);
         }
     }
 
@@ -257,6 +273,8 @@ public class PlayerHandler
             model.props.update();
             model.timer--;
         }
+
+        TileEntityModelItemStackRenderer.clearFrameCache();
 
         if (this.skinsTimer++ >= 30)
         {

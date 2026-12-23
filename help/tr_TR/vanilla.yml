@@ -1,0 +1,68 @@
+# Eşya açıklamaları
+blockbuster:
+    info:
+        playback_button: Sahneyi başlatır ya da durdurur
+        playback_profile: Oynatacağı profil "{f}{o}%s{r}{7}"
+        playback_play: Kamerayı oynatır
+        playback_scene: Bağlı sahne {f}%s{r}
+
+        actor_config: Bir aktörün üzerinde kullan
+        register: Eskiden aktörleri yönetmen bloğuna bağlardı. Artık kullanılmıyor...
+        director_block: Sahnelerden önce sahnelerin yerini tutardı. Artık kullanılmıyor...
+        model_block: Morph'ları sabit model olarak yerleştirmeye yarar
+        green_block: "%s chroma bloğu. Arka plan silmek için kullanılır."
+        dim_green_block: "Parlamaz."
+
+    morph:
+        image: Resim
+        sequencer: Sıralayıcı
+        record: Kayıt
+        structure: Yapı
+        particle: Parçacık
+
+# Yaratıcı mod sekmesi
+itemGroup.blockbuster: Blockbuster
+
+# Bloklar
+tile.blockbuster:
+    director.name: Yönetmen bloğu
+    model.name: Model bloğu
+    green.name: Chroma bloğu
+    dim_green.name: Sönük chroma bloğu
+
+# Eşyalar
+item:
+    blockbuster:
+        playback.name: Oynatma düğmesi
+        register.name: Kayıt cihazı
+        actor_config.name: Aktör ayar cihazı
+        gun.name: BB silahı
+        model.name: Model bloğu
+        model1.name: Model bloğu ışık 1
+        model2.name: Model bloğu ışık 2
+        model3.name: Model bloğu ışık 3
+        model4.name: Model bloğu ışık 4
+        model5.name: Model bloğu ışık 5
+        model6.name: Model bloğu ışık 6
+        model7.name: Model bloğu ışık 7
+        model8.name: Model bloğu ışık 8
+        model9.name: Model bloğu ışık 9
+        model10.name: Model bloğu ışık 10
+        model11.name: Model bloğu ışık 11
+        model12.name: Model bloğu ışık 12
+        model13.name: Model bloğu ışık 13
+        model14.name: Model bloğu ışık 14
+        model15.name: Model bloğu ışık 15
+
+# Varlıklar
+entity.blockbuster.Actor.name: Aktör
+
+blockbuster.chroma_blocks:
+    0: Yeşil
+    1: Mavi
+    2: Kırmızı
+    3: Sarı
+    4: Camgöbeği
+    5: Mor
+    6: Beyaz
+    7: Siyah

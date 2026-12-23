@@ -1,5 +1,6 @@
 package mchorse.blockbuster.client.gui.dashboard.panels.scene;
 
+import mchorse.mclib.client.gui.utils.GuiTheme;
 import mchorse.blockbuster.Blockbuster;
 import mchorse.blockbuster.ClientProxy;
 import mchorse.blockbuster.aperture.CameraHandler;
@@ -351,7 +352,9 @@ public class GuiScenePanel extends GuiBlockbusterPanel
 
     public GuiScenePanel setScene(SceneLocation location)
     {
-        this.location = location == null ? new SceneLocation() : location;
+        location = location == null ? new SceneLocation() : location;
+
+        this.location = location;
 
         this.subChildren.setVisible(!location.isEmpty());
         this.replayEditor.setVisible(!location.isEmpty());
@@ -585,8 +588,8 @@ public class GuiScenePanel extends GuiBlockbusterPanel
         if (scene.dupe(scene.replays.indexOf(this.replay)))
         {
             this.selector.update();
-            this.selector.scroll.scrollTo(this.selector.getIndex() * this.selector.scroll.scrollItemSize);
             this.setReplay(scene.replays.get(scene.replays.size() - 1));
+            this.selector.scroll.scrollTo(this.selector.getIndex() * this.selector.scroll.scrollItemSize);
         }
     }
 
@@ -730,16 +733,26 @@ public class GuiScenePanel extends GuiBlockbusterPanel
             return;
         }
 
+        final String id = this.replay.id;
+
         this.mc.displayGuiScreen(null);
 
-        try
+        /* Client doesn't necessarily have the recording */
+        ServerHandlerRequestRecording.requestRecording(id, (record) ->
         {
-            RecordUtils.applyFrameOnEntity(Minecraft.getMinecraft().player, ClientProxy.manager.get(this.replay.id), 0); //TODO requires client to request recording from server
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
+            EntityPlayer player = Minecraft.getMinecraft().player;
+
+            if (player == null)
+            {
+                return;
+            }
+
+            /* The error message is sent by the server */
+            if (record != null && !record.frames.isEmpty())
+            {
+                RecordUtils.applyFrameOnEntity(player, record, 0);
+            }
+        });
     }
 
     private void renamePrefix()
@@ -768,13 +781,13 @@ public class GuiScenePanel extends GuiBlockbusterPanel
             int x = this.scenes.area.ex() - 20;
             int y = this.scenes.area.y - 20;
 
-            Gui.drawRect(x, y, x + 20, y + 20, ColorUtils.HALF_BLACK);
+            Gui.drawRect(x, y, x + 20, y + 20, GuiTheme.pick(GuiTheme.HEADER, ColorUtils.HALF_BLACK));
         }
 
         /* Draw additional stuff */
         if (this.mainView.delegate == this.replays)
         {
-            Gui.drawRect(this.selector.area.x, this.selector.area.y, this.selector.area.ex() + 20, this.selector.area.ey(), ColorUtils.HALF_BLACK);
+            Gui.drawRect(this.selector.area.x, this.selector.area.y, this.selector.area.ex() + 20, this.selector.area.ey(), GuiTheme.pick(GuiTheme.PANEL, ColorUtils.HALF_BLACK));
             this.drawGradientRect(this.selector.area.x, this.selector.area.y - 16, this.selector.area.ex() + 20, this.selector.area.y, 0, ColorUtils.HALF_BLACK);
 
             this.font.drawStringWithShadow(I18n.format("blockbuster.gui.scenes.title"), this.area.x + 10, this.area.y + 10, 0xffffff);

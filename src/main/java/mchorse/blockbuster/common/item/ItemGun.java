@@ -405,6 +405,85 @@ public class ItemGun extends Item
         return vector;
     }
 
+    /**
+     * Update held gun once per tick: shot delay, reloading and ammo state.
+     * Properties get parsed, saved and synchronized only when there is
+     * something to change.
+     */
+    public static void updateGun(ItemStack stack, EntityPlayer player)
+    {
+        NBTTagCompound tag = stack.getTagCompound();
+
+        if (tag == null || !tag.hasKey("Gun", 10))
+        {
+            return;
+        }
+
+        NBTTagCompound gun = tag.getCompoundTag("Gun");
+        boolean ready = gun.getInteger("State") == GunState.READY_TO_SHOOT.ordinal();
+        boolean delayed = gun.getLong("StoredShotDelay") > 0;
+        boolean empty = gun.getBoolean("UseReloading") && gun.hasKey("StoredAmmo") && gun.getInteger("StoredAmmo") <= 0 && gun.hasKey("AmmoStack");
+
+        if (ready && !delayed && !empty)
+        {
+            return;
+        }
+
+        GunProps props = NBTUtils.getGunProps(stack);
+
+        if (props == null)
+        {
+            return;
+        }
+
+        boolean changed = false;
+
+        if (props.state == GunState.RELOADING)
+        {
+            props.storedReloadingTime -= 1;
+
+            if (props.storedReloadingTime <= 0)
+            {
+                props.storedReloadingTime = 0;
+                props.state = GunState.READY_TO_SHOOT;
+            }
+
+            changed = true;
+        }
+
+        if (props.storedShotDelay > 0)
+        {
+            props.storedShotDelay -= 1;
+            changed = true;
+        }
+
+        if (props.storedAmmo <= 0 && props.useReloading && props.state == GunState.READY_TO_SHOOT && !props.ammoStack.isEmpty())
+        {
+            props.state = GunState.NEED_TO_BE_RELOAD;
+            changed = true;
+        }
+
+        if (changed)
+        {
+            NBTTagCompound saved = props.toNBT();
+
+            NBTUtils.saveGunProps(stack, saved);
+
+            if (player instanceof EntityPlayerMP)
+            {
+                PacketGunInfo packet = new PacketGunInfo(saved, player.getEntityId());
+
+                Dispatcher.sendTo(packet, (EntityPlayerMP) player);
+                Dispatcher.sendToTracked(player, packet);
+            }
+        }
+
+        if (!player.world.isRemote && props.state == GunState.NEED_TO_BE_RELOAD && props.storedShotDelay == 0)
+        {
+            ((ItemGun) stack.getItem()).reload(player, stack);
+        }
+    }
+
     public static void checkGunState(ItemStack stack, EntityPlayer player)
     {
         GunProps props = NBTUtils.getGunProps(stack);
@@ -568,7 +647,7 @@ public class ItemGun extends Item
     @Override
     public boolean showDurabilityBar(ItemStack stack)
     {
-        GunProps props = NBTUtils.getGunProps(stack);
+        GunProps props = NBTUtils.getCachedGunProps(stack);
 
         if (props != null)
         {
@@ -581,7 +660,7 @@ public class ItemGun extends Item
     @Override
     public double getDurabilityForDisplay(ItemStack stack)
     {
-        GunProps props = NBTUtils.getGunProps(stack);
+        GunProps props = NBTUtils.getCachedGunProps(stack);
 
         if (props != null)
         {
@@ -612,7 +691,7 @@ public class ItemGun extends Item
     @Override
     public int getRGBDurabilityForDisplay(ItemStack stack)
     {
-        GunProps props = NBTUtils.getGunProps(stack);
+        GunProps props = NBTUtils.getCachedGunProps(stack);
 
         if (props != null)
         {

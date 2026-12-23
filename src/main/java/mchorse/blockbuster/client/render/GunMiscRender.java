@@ -1,5 +1,7 @@
 package mchorse.blockbuster.client.render;
 
+import net.minecraft.client.renderer.culling.ClippingHelperImpl;
+import net.minecraft.client.renderer.culling.ClippingHelper;
 import mchorse.blockbuster.Blockbuster;
 import mchorse.blockbuster.ClientProxy;
 import mchorse.blockbuster.client.KeyboardHandler;
@@ -41,6 +43,8 @@ public class GunMiscRender
     private boolean hasChangedFov = false;
     private float lastMouseSensitivity;
     private float lastFov;
+    private ClippingHelper clipping;
+    private final float[] lastMatrices = new float[32];
 
     public Vector3f translate = new Vector3f();
     public Vector3f scale = new Vector3f(1F, 1F, 1F);
@@ -54,7 +58,6 @@ public class GunMiscRender
         {
             EntityPlayer player = Minecraft.getMinecraft().player;
             ItemStack heldItem = player.getHeldItem(EnumHand.MAIN_HAND);
-            GunProps props = NBTUtils.getGunProps(heldItem);
             
             if (heldItem.getItem().equals(Blockbuster.gunItem))
             {
@@ -73,7 +76,12 @@ public class GunMiscRender
                     lastFov = Minecraft.getMinecraft().gameSettings.fovSetting;
                 }
                 
-                Minecraft.getMinecraft().renderGlobal.setDisplayListEntitiesDirty();
+                /* Rebuilding the list of visible chunks is expensive, the game itself
+                 * tracks position and chunk changes, so only camera changes matter */
+                if (this.hasCameraChanged())
+                {
+                    Minecraft.getMinecraft().renderGlobal.setDisplayListEntitiesDirty();
+                }
     
                 if (hasChangedSensitivity)
                 {
@@ -91,7 +99,9 @@ public class GunMiscRender
                 {
                     hasChangedSensitivity = true;
                     hasChangedFov = true;
-                    
+
+                    GunProps props = NBTUtils.getCachedGunProps(heldItem);
+
                     if (props != null)
                     {
                         Minecraft.getMinecraft().gameSettings.mouseSensitivity = lastMouseSensitivity * props.mouseZoom - 0.3f;
@@ -112,6 +122,32 @@ public class GunMiscRender
         }
     }
     
+    /**
+     * Whether projection or model view matrix is different compared to the
+     * last call. It doesn't read anything from OpenGL.
+     */
+    private boolean hasCameraChanged()
+    {
+        if (this.clipping == null)
+        {
+            this.clipping = ClippingHelperImpl.getInstance();
+        }
+
+        boolean changed = false;
+
+        for (int i = 0; i < 16; i++)
+        {
+            if (this.lastMatrices[i] != this.clipping.projectionMatrix[i] || this.lastMatrices[i + 16] != this.clipping.modelviewMatrix[i])
+            {
+                this.lastMatrices[i] = this.clipping.projectionMatrix[i];
+                this.lastMatrices[i + 16] = this.clipping.modelviewMatrix[i];
+                changed = true;
+            }
+        }
+
+        return changed;
+    }
+
     private void handleZoom(float partialTick)
     {
         boolean zoomed = onZoom;
@@ -151,7 +187,7 @@ public class GunMiscRender
 
             if (gun.getItem() instanceof ItemGun)
             {
-                GunProps props = NBTUtils.getGunProps(gun);
+                GunProps props = NBTUtils.getCachedGunProps(gun);
 
                 if (props == null)
                 {
@@ -177,7 +213,7 @@ public class GunMiscRender
 
             if (player.getHeldItemMainhand().getItem() instanceof ItemGun)
             {
-                GunProps props = NBTUtils.getGunProps(player.getHeldItemMainhand());
+                GunProps props = NBTUtils.getCachedGunProps(player.getHeldItemMainhand());
 
                 if (props != null && props.crosshairMorph != null && !(KeyboardHandler.zoom.isKeyDown() && props.hideCrosshairOnZoom))
                 {

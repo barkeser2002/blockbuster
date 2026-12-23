@@ -1,0 +1,45 @@
+blockbuster.success:
+    commands:
+        mipmaped_texture: "{f}%s{f} dokusuna mipmap eklendi!"
+        demipmaped_texture: "{f}%s{f} dokusunun mipmap'i silindi!"
+
+        texture_filter_linear: "{f}Dokunun filtresi yumuşak yapıldı!"
+        texture_filter_nearest: "{f}Dokunun filtresi keskin yapıldı!"
+
+        convert_skin: "{f}%s{r}/%s{r} görünümü dönüştürüldü!"
+
+        item_nbt: "{f}Elindeki eşyanın NBT verisi panoya kopyalandı!"
+        model_report: "{f}Model klasörü raporu panoya kopyalandı!"
+
+    scene:
+        play: "{f}%s{f} sahnesi başladı!"
+        stop: "{f}%s{f} sahnesi durdu!"
+
+    model:
+        export:
+            saved: "{f}%s{f} varlığının modeli %s{f} dosyasına kaydedildi."
+            obj: "{f}%s{f} modeli OBJ olarak dışa aktarıldı!"
+
+        reload: "{f}Sunucu modelleri yeniledi!"
+        skin_moved: "{f}%s{f} görünümü %s{f} modelinin görünüm klasörüne %s{f} adıyla taşındı!"
+
+    record:
+        changed_origin: "{f}%s{f} kaydının başlangıç noktası (%s{f}, %s{f}, %s{f}) yerinden (%s{f}, %s{f}, %s{f}) yerine taşındı!"
+        duped: "{f}%s{f} kaydı %s{f} adıyla çoğaltıldı!"
+        clean: "{f}%s{f} kaydının %s{f} özelliği %s{f} ile %s{f} arasında temizlendi!"
+        create: "{f}%s{f} kaydı oluşturuldu!"
+        prolonged: "{f}%s{f} kaydı uzatıldı. Ön ve son gecikmesi: %s{f} ve %s{f}."
+        faded: "{f}%s{f} kaydının son %s{f} karesi yumuşatıldı."
+        flipped: "{f}%s{f} kaydı %s{f} ekseninde %s{f} koordinatına göre aynalandı!"
+        cut: "{f}%s{f} kaydı %s{f} ile %s{f} kareleri arasında kesildi."
+        restored: "{f}%s{f} kaydının %s{f}. yedeği geri getirildi!"
+        reversed: "{f}%s{f} kaydı ters çevrildi!"
+        fill: "{f}%s{f} kare, %s{f}. tick'ten itibaren %s{f} kaydına eklendi (son uzunluk %s{f} tick)!"
+        erase: "{f}%s{f} kare, %s{f}. tick'ten itibaren %s{f} kaydından silindi (son uzunluk %s{f} tick)!"
+        process: "{f}%s{f} kaydının %s{f} özelliği %s{f} ile %s{f} arasında işlendi!"
+        calculate_body_yaw: "{f}%s{f} kaydının gövde dönüşü hesaplandı!"
+        remove_body_yaw: "{f}%s{f} kaydının gövde dönüşü silindi!"
+        renamed: "{f}%s{f} kaydının adı %s{f} oldu!"
+        camera: "{f}%s{f} kaydı %s{f} kamera profilinden oluşturuldu!"
+        apply: "{f}%s{f} kaydının %s{f} özelliğine %s{f} özellikleri uygulandı (kaynak %s{f}, %s{f} ile %s{f} arası)!"
+        merge: "{f}%s{f} eylemleri %s{f} kaydına birleştirildi!"

@@ -1,5 +1,7 @@
 package mchorse.blockbuster.client.model.parsing;
 
+import java.io.InputStream;
+import java.io.IOException;
 import mchorse.blockbuster.client.model.ModelCustom;
 import mchorse.blockbuster.client.model.ModelCustomRenderer;
 import mchorse.mclib.McLib;
@@ -112,7 +114,11 @@ public class ModelExtrudedLayer
 
                 if (image.timer <= 0)
                 {
-                    image.image.flush();
+                    if (image.image != null)
+                    {
+                        image.image.flush();
+                    }
+
                     it.remove();
                 }
 
@@ -143,7 +149,19 @@ public class ModelExtrudedLayer
                     return;
                 }
 
-                image = new CachedImage(ImageIO.read(Minecraft.getMinecraft().getResourceManager().getResource(texture).getInputStream()));
+                BufferedImage read;
+
+                try (InputStream stream = Minecraft.getMinecraft().getResourceManager().getResource(texture).getInputStream())
+                {
+                    read = ImageIO.read(stream);
+                }
+
+                if (read == null)
+                {
+                    throw new IOException("Texture isn't an image, or its format isn't supported!");
+                }
+
+                image = new CachedImage(read);
                 images.put(texture, image);
             }
 
@@ -611,7 +629,10 @@ public class ModelExtrudedLayer
 
             for (Integer i : map.values())
             {
-                GL11.glDeleteLists(i.intValue(), 1);
+                if (i != -1)
+                {
+                    GL11.glDeleteLists(i, 1);
+                }
             }
         }
     }

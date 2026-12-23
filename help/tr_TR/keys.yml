@@ -1,0 +1,12 @@
+# Tuşlar
+key:
+    blockbuster:
+        category: Blockbuster
+
+        plause_director: Sahneyi oynat/durdur
+        record_director: Sahne kaydını başlat
+        pause_director: Sahneyi duraklat / Kaydı iptal et
+        open_gun: Silahı ayarla
+        zoom: Yakınlaştır
+        gun_reload: Şarjör değiştir
+        gun_shoot: Ateş et

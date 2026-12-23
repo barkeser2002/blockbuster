@@ -1,5 +1,6 @@
 package mchorse.blockbuster.client.gui.dashboard.panels.recording_editor;
 
+import mchorse.mclib.client.gui.utils.GuiTheme;
 import mchorse.blockbuster.ClientProxy;
 import mchorse.blockbuster.aperture.CameraHandler;
 import mchorse.blockbuster.recording.scene.Replay;
@@ -86,10 +87,10 @@ public class GuiRecordList extends GuiElement
     @Override
     public void draw(GuiContext context)
     {
-        this.area.draw(0xff222222);
-        Gui.drawRect(this.area.x, this.area.y, this.area.ex(), this.area.y + 30, 0x44000000);
+        this.area.draw(GuiTheme.pick(GuiTheme.PANEL, 0xff222222));
+        Gui.drawRect(this.area.x, this.area.y, this.area.ex(), this.area.y + 30, GuiTheme.pick(GuiTheme.HEADER, 0x44000000));
 
-        this.font.drawStringWithShadow(I18n.format(this.director ? "blockbuster.gui.record_editor.directors" : "blockbuster.gui.record_editor.title"), this.area.x + 10, this.area.y + 11, 0xcccccc);
+        this.font.drawStringWithShadow(I18n.format(this.director ? "blockbuster.gui.record_editor.directors" : "blockbuster.gui.record_editor.title"), this.area.x + 10, this.area.y + 11, GuiTheme.pick(GuiTheme.TEXT, 0xcccccc));
 
         super.draw(context);
     }

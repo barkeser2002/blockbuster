@@ -52,6 +52,8 @@ public class GifTexture extends AbstractTexture
     public static void updateTick()
     {
         globalTick += 1;
+
+        GifLoader.releaseUnused();
     }
 
     public GifTexture(ResourceLocation texture, int[] delays, ResourceLocation[] frames)
@@ -97,6 +99,12 @@ public class GifTexture extends AbstractTexture
 
     public ResourceLocation getFrame(int ticks, float partialTicks)
     {
+        /* Some GIFs have no delays at all */
+        if (this.duration <= 0)
+        {
+            return this.frames[0];
+        }
+
         int tick = (int) ((ticks + partialTicks) * 5 % this.duration);
 
         int duration = 0;

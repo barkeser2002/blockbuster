@@ -384,6 +384,27 @@ public final class GifDecoder
         }
 
         /**
+         * Release decoded images. The compressed data stays, so frames can be
+         * decoded again from the beginning.
+         */
+        public final synchronized void release()
+        {
+            for (GifFrame frame : frames)
+            {
+                frame.img = null;
+            }
+
+            if (g != null)
+            {
+                g.dispose();
+            }
+
+            g = null;
+            img = null;
+            prevPx = null;
+        }
+
+        /**
          * @param index
          *            Index of the frame to return as image, starting from 0.
          *            For incremental calls such as [0, 1, 2, ...] the method's
@@ -395,7 +416,7 @@ public final class GifDecoder
          *            is more or less O(0) to retrieve it from the list.
          * @return A BufferedImage for the specified frame.
          */
-        public final BufferedImage getFrame(final int index)
+        public final synchronized BufferedImage getFrame(final int index)
         {
             if (img == null)
             { // Init

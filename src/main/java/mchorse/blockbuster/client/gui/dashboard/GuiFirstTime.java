@@ -1,5 +1,6 @@
 package mchorse.blockbuster.client.gui.dashboard;
 
+import mchorse.mclib.client.gui.utils.GuiTheme;
 import mchorse.blockbuster.Blockbuster;
 import mchorse.mclib.client.gui.framework.elements.GuiElement;
 import mchorse.mclib.client.gui.framework.elements.IGuiElement;
@@ -116,7 +117,14 @@ public class GuiFirstTime extends GuiElement
     {
         final int lineHeight = 11;
 
-        this.area.draw(0xff000000);
+        if (GuiTheme.isEnabled())
+        {
+            GuiTheme.box(this.area, GuiTheme.withAlpha(GuiTheme.POPUP, 0xff), GuiTheme.BORDER);
+        }
+        else
+        {
+            this.area.draw(0xff000000);
+        }
 
         /* Draw extra text */
         String title = this.title.get();
@@ -133,7 +141,7 @@ public class GuiFirstTime extends GuiElement
 
         for (String label : this.welcome)
         {
-            this.font.drawStringWithShadow(label, this.area.x + 10, y, 0xaaaaaa);
+            this.font.drawStringWithShadow(label, this.area.x + 10, y, GuiTheme.pick(GuiTheme.MUTED, 0xaaaaaa));
             y += lineHeight;
         }
 
@@ -152,7 +160,7 @@ public class GuiFirstTime extends GuiElement
 
         for (String label : this.social)
         {
-            this.font.drawStringWithShadow(label, this.area.x + 10, y, 0xaaaaaa);
+            this.font.drawStringWithShadow(label, this.area.x + 10, y, GuiTheme.pick(GuiTheme.MUTED, 0xaaaaaa));
             y += lineHeight;
         }
 

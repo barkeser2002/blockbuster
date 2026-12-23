@@ -1,5 +1,6 @@
-**ATTENTION**: This mod is **no longer being maintained by McHorse. It is now maintained by Chryfi.**
- There are **still going to be official updates by Chryfi and other contributors** and there have been task forces that are investigating on porting it. **If you also want to contribute to official updates**, or to the porting effort, please **join the official [McHorse's Discord server](https://discord.gg/qfxrqUF), so we can communicate with you.** Check out the [source code](https://github.com/mchorse/blockbuster). 
+**Bakım / Maintenance:** Bu depo, [mchorse/blockbuster](https://github.com/mchorse/blockbuster) modunun Minecraft 1.12.2 için bakımı süren çatalıdır. Sürümler [Releases](https://github.com/barkeser2002/blockbuster/releases) sayfasında yayınlanır. / This is a maintained fork of [mchorse/blockbuster](https://github.com/mchorse/blockbuster) for Minecraft 1.12.2.
+
+Derleme (JDK 8): `./gradlew build`. `gradle.properties` içindeki `version` artırılıp `1.12` dalına birleştirilince derleme ve sürüm kendiliğinden yayınlanır; sürüm notu `CHANGELOG.md` dosyasının en üstündeki bölümdür. Dil dosyaları `help/<dil>/*.yml` içindedir, derlenirken `.lang` dosyasına çevrilir.
 
 ![Blockbuster](https://i.imgur.com/fkRVMIw.png)
 

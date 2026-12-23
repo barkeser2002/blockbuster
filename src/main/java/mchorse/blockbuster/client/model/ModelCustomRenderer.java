@@ -1,5 +1,6 @@
 package mchorse.blockbuster.client.model;
 
+import net.minecraft.client.Minecraft;
 import mchorse.blockbuster.api.ModelLimb;
 import mchorse.blockbuster.api.ModelTransform;
 import mchorse.blockbuster.client.model.parsing.ModelExtrudedLayer;
@@ -200,33 +201,12 @@ public class ModelCustomRenderer extends ModelRenderer
                     this.compileDisplayList(scale);
                 }
 
-                MatrixUtils.Transformation modelView = new MatrixUtils.Transformation();
-
-                if (MatrixUtils.matrix != null)
+                /* Reading matrices back from OpenGL for every limb is slow, and
+                 * the result is used only by the editors */
+                if (MatrixUtils.matrix != null && isEditing())
                 {
-                    modelView = MatrixUtils.extractTransformations(MatrixUtils.matrix, MatrixUtils.readModelView(BodyPart.modelViewMatrix));
+                    this.cacheTranslation();
                 }
-
-                this.cachedTranslation.set(this.rotationPointX/16,(this.limb.parent.isEmpty() ? this.rotationPointY -24 : this.rotationPointY)/16,this.rotationPointZ/16);
-
-                Matrix3f transformation = new Matrix3f(modelView.getRotation3f());
-
-                transformation.mul(modelView.getScale3f());
-                transformation.transform(this.cachedTranslation);
-
-                if (this.parent!=null)
-                {
-                    this.cachedTranslation.add(this.parent.cachedTranslation);
-                }
-
-                if (this.model.current != null)
-                {
-                    this.cachedTranslation.add(this.model.current.cachedTranslation);
-                    this.model.current.cachedTranslation.scale(0);
-                }
-
-                //currently deactivated, only use bodypart's translation as radius for angular stuff
-                //BodyPart.cachedTranslation.set(this.cachedTranslation);
 
                 GlStateManager.pushMatrix();
                 GlStateManager.translate(this.offsetX, this.offsetY, this.offsetZ);
@@ -304,6 +284,37 @@ public class ModelCustomRenderer extends ModelRenderer
                 GlStateManager.popMatrix();
                 GlStateManager.alphaFunc(GL11.GL_GREATER, 0.1F);
             }
+        }
+    }
+
+    /**
+     * Editors are always screens, nothing reads limb's matrices without them
+     */
+    private static boolean isEditing()
+    {
+        return Minecraft.getMinecraft().currentScreen != null;
+    }
+
+    private void cacheTranslation()
+    {
+        MatrixUtils.Transformation modelView = MatrixUtils.extractTransformations(MatrixUtils.matrix, MatrixUtils.readModelView(BodyPart.modelViewMatrix));
+
+        this.cachedTranslation.set(this.rotationPointX / 16, (this.limb.parent.isEmpty() ? this.rotationPointY - 24 : this.rotationPointY) / 16, this.rotationPointZ / 16);
+
+        Matrix3f transformation = new Matrix3f(modelView.getRotation3f());
+
+        transformation.mul(modelView.getScale3f());
+        transformation.transform(this.cachedTranslation);
+
+        if (this.parent != null)
+        {
+            this.cachedTranslation.add(this.parent.cachedTranslation);
+        }
+
+        if (this.model.current != null)
+        {
+            this.cachedTranslation.add(this.model.current.cachedTranslation);
+            this.model.current.cachedTranslation.scale(0);
         }
     }
 
@@ -454,8 +465,11 @@ public class ModelCustomRenderer extends ModelRenderer
 
     protected void renderRenderer()
     {
-        this.cacheMatrix(this.worldTransformation);
-        this.modelView = MatrixUtils.readModelViewDouble();
+        if (isEditing())
+        {
+            this.cacheMatrix(this.worldTransformation);
+            this.modelView = MatrixUtils.readModelViewDouble();
+        }
 
         if (this.limb.opacity <= 0 || this.trasnform instanceof LimbProperties && ((LimbProperties) this.trasnform).color.a <= 0)
         {
@@ -496,6 +510,9 @@ public class ModelCustomRenderer extends ModelRenderer
         if (this.displayList != -1)
         {
             GL11.glDeleteLists(this.displayList, 1);
+
+            this.displayList = -1;
+            this.compiled = false;
         }
     }
 }

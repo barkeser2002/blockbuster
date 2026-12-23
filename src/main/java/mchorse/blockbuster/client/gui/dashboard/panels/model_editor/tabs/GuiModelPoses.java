@@ -1,5 +1,6 @@
 package mchorse.blockbuster.client.gui.dashboard.panels.model_editor.tabs;
 
+import mchorse.mclib.client.gui.utils.GuiTheme;
 import mchorse.blockbuster.api.Model;
 import mchorse.blockbuster.api.ModelPose;
 import mchorse.blockbuster.api.ModelTransform;
@@ -358,7 +359,7 @@ public class GuiModelPoses extends GuiModelEditorTab
     @Override
     public void draw(GuiContext context)
     {
-        this.area.draw(0xaa000000);
+        this.area.draw(GuiTheme.pick(GuiTheme.PANEL, 0xaa000000));
 
         super.draw(context);
     }

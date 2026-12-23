@@ -1,5 +1,6 @@
 package mchorse.blockbuster.common;
 
+import net.minecraft.util.math.MathHelper;
 import mchorse.blockbuster.api.ModelTransform;
 import mchorse.blockbuster.common.entity.EntityActor;
 import mchorse.blockbuster.common.entity.EntityGunProjectile;
@@ -704,7 +705,7 @@ public class GunProps
         if (tag.hasKey("Stick")) this.sticks = tag.getBoolean("Stick");
         if (tag.hasKey("Hits")) this.hits = tag.getInteger("Hits");
 
-        if (tag.hasKey("State")) this.state = ItemGun.GunState.values()[tag.getInteger("State")];
+        if (tag.hasKey("State")) this.state = ItemGun.GunState.values()[MathHelper.clamp(tag.getInteger("State"), 0, ItemGun.GunState.values().length - 1)];
 
         if (tag.hasKey("Damage")) this.damage = tag.getFloat("Damage");
         if (tag.hasKey("KnockbackH")) this.knockbackHorizontal = tag.getFloat("KnockbackH");

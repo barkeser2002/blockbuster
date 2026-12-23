@@ -67,6 +67,8 @@ public class StructureRenderer
         if (!DefaultVertexFormats.BLOCK.equals(this.structureLighting))
         {
             this.solidBuffers.clear();
+            this.cutoutBuffers.clear();
+            this.translucentBuffers.clear();
             this.structureLighting = DefaultVertexFormats.BLOCK;
             this.worldLighting = new VertexFormat();
 
@@ -233,6 +235,8 @@ public class StructureRenderer
         if (!this.solidBuffers.isEmpty())
         {
             this.solidBuffers.clear();
+            this.cutoutBuffers.clear();
+            this.translucentBuffers.clear();
             this.tileEntityLighting.clear();
             this.status = StructureStatus.UNLOADED;
         }

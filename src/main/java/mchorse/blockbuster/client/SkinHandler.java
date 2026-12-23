@@ -1,5 +1,7 @@
 package mchorse.blockbuster.client;
 
+import java.util.Map;
+import java.util.HashMap;
 import mchorse.blockbuster.Blockbuster;
 import mchorse.blockbuster.ClientProxy;
 import mchorse.blockbuster.CommonProxy;
@@ -15,6 +17,8 @@ import java.util.Iterator;
 
 public class SkinHandler
 {
+    private static final Map<String, Long> checked = new HashMap<String, Long>();
+
     /**
      * Check general skins folder, and move these files to appropriate
      * skins folders
@@ -35,19 +39,28 @@ public class SkinHandler
 
         for (File file : files)
         {
-            if (file.isFile())
+            if (!file.isFile())
+            {
+                continue;
+            }
+
+            /* Don't read the same file, that can't be moved, over and over again */
+            Long last = checked.get(file.getName());
+            long modified = file.lastModified() ^ file.length() << 20;
+
+            if (last == null || last != modified)
             {
                 tryReadingMovingSkinFile(file);
+
+                checked.put(file.getName(), modified);
             }
         }
     }
 
     private static void tryReadingMovingSkinFile(File file)
     {
-        try
+        try (FileInputStream stream = new FileInputStream(file))
         {
-            FileInputStream stream = new FileInputStream(file);
-
             try (ImageInputStream in = ImageIO.createImageInputStream(stream))
             {
                 final Iterator<ImageReader> readers = ImageIO.getImageReaders(in);

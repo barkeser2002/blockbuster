@@ -1,5 +1,6 @@
 package mchorse.blockbuster.client.gui.dashboard.panels.scene;
 
+import mchorse.mclib.client.gui.utils.GuiTheme;
 import mchorse.blockbuster.CommonProxy;
 import mchorse.blockbuster.network.Dispatcher;
 import mchorse.blockbuster.network.common.scene.PacketRequestScenes;
@@ -215,8 +216,8 @@ public class GuiSceneManager extends GuiElement
     @Override
     public void draw(GuiContext context)
     {
-        this.area.draw(0xaa000000);
-        Gui.drawRect(this.area.x, this.area.y, this.area.ex(), this.area.y + 20, ColorUtils.HALF_BLACK);
+        this.area.draw(GuiTheme.pick(GuiTheme.PANEL, 0xaa000000));
+        Gui.drawRect(this.area.x, this.area.y, this.area.ex(), this.area.y + 20, GuiTheme.pick(GuiTheme.HEADER, ColorUtils.HALF_BLACK));
         this.font.drawStringWithShadow(I18n.format("blockbuster.gui.scenes.title"), this.area.x + 6, this.area.y + 7, 0xffffff);
 
         super.draw(context);

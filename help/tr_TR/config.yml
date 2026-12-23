@@ -1,0 +1,114 @@
+# Ayarlar
+blockbuster.config:
+    title: Blockbuster
+
+    general:
+        title: Genel
+        tooltip: Blockbuster'ın genel ayarları
+
+        show_first_time_modal: İlk açılış penceresi
+        extra_wubs: Ekstra Wub
+        auto_refresh_models: Modelleri ve görünümleri yenile
+        debug_playback_ticks: Tick'leri logla
+        green_screen_sky: Chroma gökyüzü
+        green_screen_sky_color: Chroma gökyüzü rengi
+        url_skins_sync_download: Bağlantıları beklet
+        add_utility_blocks: Yardımcı blokları ekle
+        bb_gun_sync_distance: Mermi eşitleme mesafesi
+
+    model_block:
+        title: Model bloğu
+        tooltip: Model bloğu ayarları
+
+        model_block_disable_rendering: Model bloklarını çizme
+        model_block_disable_item_rendering: Model bloğu eşyasını çizme
+        model_block_missing_name_rendering: Eksik modelin yolunu göster
+        model_block_debug_rendering_f1: F1'de hata ayıklama kutusunu göster
+        restore: Model bloklarını geri getir
+        reset_on_playback: Sahne başlayınca sıfırla
+
+    recording:
+        title: Kayıt
+        tooltip: Oyuncu kaydıyla ilgili bütün ayarlar
+
+        recording_countdown: Kayıt geri sayımı
+        record_unload_time: Kayıt boşaltma süresi
+        record_unload: Kayıtları otomatik boşalt
+        record_sync_rate: Kayıt eşitleme sıklığı
+        record_attack_on_swipe: El sallayınca saldır
+        record_commands: Komutları kaydet
+        record_chat_prefix: Sohbet ön eki
+        record_pause_preview: Daha iyi önizleme
+        record_render_debug_paths: Hata ayıklama yollarını çiz
+
+    scenes:
+        title: Sahneler
+        tooltip: Sahnelerle ilgili bütün ayarlar
+
+        save_update: Kaydedince sahneyi güncelle
+
+    actor:
+        title: Aktör
+        tooltip: Aktör varlığının ayarları (sahte oyuncuyla ilgili değil)
+
+        actor_fall_damage: Aktöre düşme hasarı
+        actor_tracking_range: Aktör izleme mesafesi
+        actor_rendering_range: Aktör çizim mesafesi
+        actor_always_render: Aktörleri her zaman çiz
+        actor_always_render_names: Aktör isimlerini her zaman göster
+        actor_swish_swipe: El sallama sesi
+        actor_y: Y hareketini düzelt
+        actor_disable_riding: Binmeyi kapat
+        actor_playback_body_yaw: Gövde dönüşünü oynat
+
+    damage_control:
+        title: Hasar kontrolü
+        tooltip: Hasar kontrolü, kayıt ya da sahne bitince değişen blokları geri koyar
+
+        damage_control: Hasar kontrolü
+        damage_control_distance: Hasar kontrolü mesafesi
+        damage_control_message: Hasar kontrolü uyarısı
+
+    model_folders:
+        title: Model klasörleri
+        tooltip: Ek model klasörü ekle
+
+        path: Ek klasör
+
+    snowstorm:
+        title: Snowstorm
+        tooltip: Snowstorm, gelişmiş parçacıklar hazırlamaya yarayan sistemdir. Genel ayarları burada
+
+        depth_sorting: Parçacık derinlik sıralaması
+
+    audio:
+        title: Ses
+        tooltip: Oyun içi ses eşitleme ayarları
+
+        waveform_visible: Ses çubuğunu göster
+        waveform_density: Dalga sıklığı
+        waveform_width: Ses çubuğu genişliği
+        waveform_height: Ses çubuğu yüksekliği
+        waveform_filename: Ses dosyasının adını göster
+        waveform_time: Ses süresini göster
+        audio_sync: Sesi sunucuyla eşitle
+
+    onion_skin:
+        title: Soğan zarı
+
+        seq_prev: Önceki morph'lar
+        seq_prev_color: Önceki morph'un rengi
+        seq_next: Sonraki morph'lar
+        seq_next_color: Sonraki morph'un rengi
+        seq_loop_color: Kayma işareti
+
+    immersive_editor:
+        title: Oyun içi düzenleyici
+        tooltip: Oyun içi düzenleyicinin ayarları
+
+        model_block: Model bloğu
+        record_editor: Kayıt düzenleyici
+
+    better_lights:
+        title: Better Lights
+        enable_better_lights: Better Lights morph'unu aç

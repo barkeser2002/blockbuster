@@ -38,6 +38,14 @@ public class SceneManager
     private Map<String, Scene> toPut = new HashMap<String, Scene>();
     private boolean ticking;
 
+    /**
+     * Whether there are any loaded scenes (without copying the map)
+     */
+    public boolean hasScenes()
+    {
+        return !this.scenes.isEmpty();
+    }
+
     public Map<String, Scene> getScenes()
     {
         return new HashMap<>(this.scenes);
@@ -80,23 +88,24 @@ public class SceneManager
     {
         this.ticking = true;
 
-        try
+        for (Map.Entry<String, Scene> entry : this.scenes.entrySet())
         {
-            for (Map.Entry<String, Scene> entry : this.scenes.entrySet())
+            Scene scene = entry.getValue();
+
+            /* One broken scene must not stop the others */
+            try
             {
-                Scene scene = entry.getValue();
-
                 scene.tick();
-
-                if (!scene.playing)
-                {
-                    this.toRemove.add(entry.getKey());
-                }
             }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+
+            if (!scene.playing)
+            {
+                this.toRemove.add(entry.getKey());
+            }
         }
 
         this.ticking = false;

@@ -1,3 +1,34 @@
+## Version 2.7.3
+
+Bu sürümden itibaren modun bakımı bu depoda yapılıyor. McLib `2.4.4` ve Metamorph `1.4.1` veya üstü gerekir, istemci ve sunucu aynı sürümde olmalıdır.
+
+**Görünüm**
+
+* Panel, kayıt, sahne, model, parçacık ve silah menüleri McLib'in Mappet ve Athena UI ile ortak "Athena teması"na geçti
+* Türkçe dil dosyası eklendi
+
+**Hız**
+
+* Silah ayarları her karede ve her tick'te NBT'den yeniden okunmuyor, silah paketleri yalnız değişince gönderiliyor
+* Kayıt alınmıyorken oyuncu envanteri her tick'te kopyalanmıyor
+* Yapı dosyaları her tick yerine 5 saniyede bir denetleniyor
+* Model bloğu sıfırlama paketi yalnız bloğu gören oyunculara gidiyor
+* Bağlantıdan inen görünümler ve GIF'ler arka planda hazırlanıyor, oyun donmuyor (`Bağlantıları beklet` artık kapalı geliyor)
+* Eldeki model bloğu ve silah her karede yeniden oluşturulmuyor, GIF ve değişen modellerin belleği geri veriliyor
+
+**Düzeltmeler**
+
+* Sahnelerden birindeki hata artık diğer sahneleri ve sunucuyu durdurmuyor
+* "Işınlan" düğmesinin, kayıt istemcide yokken çalışmaması
+* Kayıt çoğaltınca listenin yanlış yere kayması
+* Doku yöneticisinde seçilen ilk dokunun ayarlarının yanlış görünmesi ve son doku silinince çökme
+* Kırılmış ya da başka dünyada kalmış model bloğunu düzenlerken çökme ve yanlış yere model konması
+* Uzvu olmayan ya da yüklenemeyen modelin düzenleyiciyi çökertmesi
+* Sunucudan düşünce oyun içi düzenleyicinin çökmesi
+* Sıralayıcı, resim, parçacık ve model morph'larının menülerindeki çökmeler
+* Yüklenemeyen dokunun ve bozuk GIF'in oyunu çökertmesi
+* Dünya eksenlerinin panel dışında da çizilmesi
+
 ## Version 2.7.1
 
 This update was made by Chryfi, exceptions are mentioned at the respective items.

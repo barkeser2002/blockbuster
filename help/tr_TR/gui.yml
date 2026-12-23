@@ -1,0 +1,960 @@
+# Arayüz
+
+blockbuster.gui:
+    # Genel
+    done: Tamam
+    next: Sonraki
+    previous: Önceki
+    restore: Varsayılana dön
+    reset: Sıfırla
+    add: Ekle
+    edit: Düzenle
+    remove: Sil
+    record: Kaydet
+    pick: Morph seç
+    duplicate: Çoğalt
+    search: Ara
+    cancel: İptal
+    select: Seç
+    ok: Tamam
+    billboard: Oyuncuya bak
+
+    # İlk açılış
+    first_time:
+        title: "İlk kez mi?"
+        welcome: "Blockbuster'a hoş geldin!\n\nModu ilk kez kullanıyorsan {c}YouTube{r}'daki {a}Blockbuster academy{r} video serisine göz atabilirsin."
+        social: "Sorun yaşarsan yardım için modun yapımcısının {6}Discord{r} sunucusuna katılabilirsin. Mod haberleri için {b}Twitter{r} hesabını da takip edebilirsin."
+
+    morphs:
+        acquire: "Morph edin"
+        pose: Poz
+        sneak: Eğilince uygula
+        reset: Pozu sıfırla
+        create: Poz oluştur
+
+        keys:
+            toggle_gui_model: Düzenleyicideki modeli göster/gizle
+
+    dashboard:
+        main: Ana panel
+        director: Sahne
+        model: Model bloğu
+        model_editor: Model düzenleyici
+        player_recording: Oyuncu kaydı düzenleyici
+        texture: Doku yöneticisi
+        particle: Parçacık düzenleyici
+
+    # Ana sayfa
+    main:
+        resources: Kaynaklar
+        wiki: Wiki
+        discord: Discord
+        tutorial: Video anlatım
+        models: Modelleri aç...
+        skins: Görünümleri aç...
+
+        reset_audio: Sesleri yeniden yükle
+        open_audio: Ses klasörünü aç...
+
+        options: Ayarlar
+
+    # Sahneler
+    director:
+        config: Genel ayarlar
+        not_selected: Bir sahne seç...
+        no_replays: Bir oyuncu kaydı oluştur...
+
+        add_replay: Kayıt ekle
+        dupe_replay: Seçili kaydı çoğalt
+        remove_replay: Seçili kaydı sil
+
+        display_title: Görünen başlık
+        start_command: Başlayınca çalışacak komut
+        stop_command: Bitince çalışacak komut
+        loops: Döngü
+
+        audio: Ses parçası
+        audio_tooltip: Bu sahneyle birlikte çalınacak ses parçasını seç
+        audio_shift: Ses kaydırma
+        audio_shift_tooltip: Sesin kaç tick kaydırılacağı (baştan kısaltılacağı).
+        open_audio_folder: Ses klasörünü aç
+
+        id: Kayıt adı
+        name: İsim etiketi
+        name_tooltip: Aktörün isim etiketi. Komutlarda aktörü seçmek için (@e[name=Test] gibi) ya da yalnızca isim göstermek için kullanılır.\n\nRenk kodu işareti yerine [ yazabilirsin. [cR[aG[1B[r yazınca {c}R{a}G{1}B{r} olur.
+        target: Hedef
+        target_tooltip: Bu kaydı hangi oyuncunun oynatacağını belirtir.\n\nKullanıcı adı dışında şunları da yazabilirsin. @r - rastgele oyuncu, @{n}takım{r} - skor tablosu takımının adı.
+        playback_xp_food_level: XP ve açlığı oynat
+        playback_xp_food_level_enabled: Etkin
+        playback_xp_food_level_tooltip: Kaydedilen deneyim ve açlık değerlerini oynatır. Sorun çıkarsa ya da bu değerlerin oyunda değişmesini istersen kapat.
+        invincible: Ölümsüz
+        invisible: Görünmez
+        enable_burning: Yanabilir
+        enabled: Etkin
+        fake_player: Sahte oyuncu
+        tp_back: Geri ışınla
+        tp_back_tooltip: Kayıt bitince seni başladığın yere ışınlar
+        render_last: En son çiz
+        render_last_tooltip: Aktörü en son çizer. Yarı saydam morph'ların arkasındaki aktörlerin kaybolmasını çoğu durumda düzeltir.\n\nBunun için "Aktörleri her zaman çiz" ayarı açık, bu aktörün sahte oyuncu seçeneği kapalı olmalı.
+        health: Can
+        total_experience: Toplam deneyim
+        food_level: Açlık
+        edit_record: Kaydı düzenle
+        update_data: Veriyi güncelle
+        update_data_tooltip: Kayıt dosyasındaki oyuncu verisini günceller
+        rename_prefix: Ön eki değiştir
+        rename_prefix_tooltip: Kayıt adlarının ön ekini değiştirir
+        rename_replay_dupe_modal: Bu kayıt adı sahnede zaten var. İstersen yine de kullanabilirsin.
+        rename_prefix_popup: "Yeni ön eki yaz:"
+
+        rotation_filter:
+            title: Dönüş filtresi
+            head_yaw: Kafa sağa/sola
+            head_pitch: Kafa yukarı/aşağı
+            body_yaw: Gövde sağa/sola
+            channel_tooltip: Filtrelenecek dönüş kanalı.
+            to_tooltip: Bitiş tick'i
+            from_tooltip: Başlangıç tick'i
+            execute: Uygula
+            success: Tamamlandı
+            frame_chunk_error: Kareler yazılamadı. Gelen kare parçası yerine oturmadı.
+            exception: Dönüş filtresi uygulanırken hata oluştu.
+            record_save_error: Kayıt sunucuda saklanırken hata oluştu.
+            not_enough_frames: Yeterli kare seçilmedi.
+            record_not_loaded: Kayıt yüklenemedi.
+            empty_filtered_frames: Filtrelenecek kare bulunamadı.
+
+        attach: Bağla
+        attach_tooltip: Bu sahneyi elindeki oynatma düğmesine bağlar.\n\nDüğmeyi eline alıp eğilerek sağ tıklayarak da bağlayabilirsin.
+
+        camera: Kamerayı düzenle
+        tp: Işınlan
+        tp_tooltip: Kaydın başlangıç noktasına ışınlan
+
+        none: "(yok)"
+
+        keys:
+            category: Sahneler
+
+            toggle_list: Sahne listesini aç/kapat
+            toggle_options: Genel ayarları aç/kapat
+
+    scenes:
+        title: Sahneler
+
+        add_scene: "Sahne ekle..."
+        dupe_scene: "Seçili sahneyi çoğalt..."
+        rename_scene: "Seçili sahneyi yeniden adlandır..."
+        remove_scene: "Seçili sahneyi sil..."
+
+        add_modal: "Yeni sahnenin adını yaz:"
+        dupe_modal: "Kopyanın adını yaz:"
+        dupe_recordings: "Kayıtları da kopyala"
+        dupe_recordings_tooltip: "Açıkken oyuncu kayıtları da yeni isimlerle kopyalanır"
+        rename_modal: "Sahnenin yeni adını yaz:"
+        remove_modal: "Bu sahneyi silmek istediğine emin misin?"
+
+    # Aktör ayarları
+    actor:
+        title: Aktör ayarları
+
+        default: Varsayılan
+        name: İsim
+        filename: Kayıt adı
+        invincible: Öldürülebilir mi?
+        invisible: Görünür mü?
+        attached: Aktöre bağlı
+        yaw: Sağa/sola
+        pitch: Yukarı/aşağı
+
+    # Model bloğu
+    model_block:
+        title: Model blokları
+        not_selected: Bir model bloğu seç...
+
+        x: X
+        "y": "Y"
+        z: Z
+        yaw: Sağa/sola
+        pitch: Yukarı/aşağı
+        body: Gövde sağa/sola
+        one: Tek
+        one_tooltip: Üç ekseni tek değerle ölçekle
+        shadow: Gölge
+        global: Her yerden görünür
+        global_tooltip: Bloğun bulunduğu chunk görünmese de modeli çizer
+        enabled: Etkin
+        enabled_tooltip: Model bloğu çizilsin mi
+        render_last: En son çiz
+        render_last_tooltip: Model bloğunu en son çizer. Yarı saydam model bloklarında kullan. Arkadaki model bloklarının kaybolmasını çoğu durumda düzeltir.
+        render_always: Her zaman çiz
+        render_always_tooltip: Blockbuster ayarlarındaki {config.model_block.model_block_disable_rendering} açık olsa bile model bloğunu çizer.
+        exlude_reset_playback: Sıfırlamayı engelle
+        exlude_reset_playback_tooltip: Sahne oynarken {config.model_block.reset_on_playback} ayarı açıksa bu bloğun sıfırlanmasını engeller.
+        enable_hitbox: Çarpışma kutusu
+        enable_hitbox_tooltip: Bloğun normal Minecraft çarpışma kutusunu açar.
+
+        light_level: Işık seviyesi
+        light_level_tooltip: Bloğun yaydığı ışık. Minecraft'ta en fazla 15 olur.
+        look: Sana doğru çevir
+
+        entity: Varlık
+        translate: Konum
+        rotate: Dönüş
+        scale: Ölçek
+
+    # Oyuncu kaydı düzenleyici
+    record_editor:
+        title: Kayıtlar
+        directors: Sahnenin kayıtları
+        not_selected: Bir oyuncu kaydı seç...
+        action: eylem
+
+        cut: Eylemleri kes
+        copy: Eylemleri kopyala
+        paste: Eylemleri yapıştır
+        capture: İmleçten itibaren kaydet
+        teleport: İmleçteki ana ışınlan
+
+        deselect: Seçimi kaldır
+        select_all: Bütün eylemleri seç
+
+        drop: Bloğu düşür
+        damage: Hasar
+        progress: İlerleme
+        mounting: Binme
+        meta: Meta değeri
+        arrow_charge: Ok gücü
+        no_fields: Bu eylemin düzenlenecek alanı yok...
+
+        actions:
+            chat:
+                title: Sohbet
+                desc: Sohbete mesaj yazar
+            swipe:
+                title: El sallama
+                desc: Aktör ana elini sallar
+            drop:
+                title: Eşya atma
+                desc: Eşyayı yere atar (Q tuşu gibi)
+            equip:
+                title: Eşya kuşanma
+                desc: Eşyayı ele ya da zırh yuvasına koyar
+
+                none: Yok
+                main_hand: Ana el
+                feet: Ayak
+                legs: Bacak
+                chest: Gövde
+                head: Kafa
+                off_hand: İkinci el
+            shoot_arrow:
+                title: Ok atma
+                desc: Verilen güçle normal ok atar
+            place_block:
+                title: Blok koyma
+                desc: Verilen konuma blok koyar
+            mounting:
+                title: Binme
+                desc: Öndeki varlığa biner ya da iner
+            interact_block:
+                title: Blokla etkileşim
+                desc: Aktör blokla etkileşime geçer
+            break_block:
+                title: Blok kırma
+                desc: Verilen konumdaki bloğu kırar
+            morph:
+                title: Morph
+                desc: Aktörü seçilen morph'a dönüştürür
+            attack:
+                title: Saldırı
+                desc: Aktörün önündeki varlığa hasar verir (oyunculara vuracaksan zorluğun Huzurlu olmadığından emin ol)
+            damage:
+                title: Hasar alma
+                desc: Aktöre hasar verir
+            morph_action:
+                title: Morph eylemi
+                desc: Aktör dönüşmüşse morph'un eylemini kullanır
+            command:
+                title: Komut
+                desc: Aktöre komut çalıştırır
+            break_animation:
+                title: Blok kırma animasyonu
+                desc: Verilen konumdaki blokta çatlak animasyonu oynatır
+            use_item:
+                title: Eşya kullanma
+                desc: Seçilen eldeki eşyayı kullanır
+            use_item_block:
+                title: Eşyayı blokta kullanma
+                desc: Seçilen eldeki eşyayı bloğun verilen yüzünde kullanır
+
+                down: Alt
+                up: Üst
+                north: Kuzey
+                south: Güney
+                west: Batı
+                east: Doğu
+            interact_entity:
+                title: Varlıkla etkileşim
+                desc: Aktörün baktığı varlıkla etkileşime geçer (isim etiketi, eşya çerçevesi ya da mod varlıkları için)
+            close_container:
+                title: Kabı kapatma
+                desc: Aktörün açtığı sandık gibi kabı kapatır. (Yalnız sahte oyuncuda çalışır)
+            use_gun:
+                title: Silah ateşleme
+                desc: Kayıt sırasında elde tutulan silahı ateşler (aktör artık tutmuyor olsa bile)
+            hotbar_change:
+                title: Hızlı erişim değişimi
+                desc: Hızlı erişim yuvasındaki eşyayı değiştirir.
+                slot_tooltip: Değişecek yuva
+                durability_tooltip: Eşyanın yüzde olarak dayanıklılığı
+
+    # Oynatma düğmesi
+    playback:
+        title: Oynatma ayarları
+        camera_mode: Kamera modu
+        profile: Profil dosyası
+        scene: Sahne
+
+        nothing: Hiçbir şey yapma
+        play: Yalnız oynat
+        load_profile: Yükle ve oynat
+
+    builder:
+        pose_editor: Poz düzenleyici
+        body_part: Gövde parçası
+        materials: Malzemeler
+        nbt: NBT
+
+        pick_model: Model seç
+        pick_skin: Görünüm seç
+        pose_sneak: Eğilme pozu
+        pose: Poz
+
+        obj_materials: OBJ malzemeleri
+        pick_texture: Doku seç
+
+        limbs: Uzuvlar
+        body_parts: Gövde parçaları
+        use_target: Hedefi kullan
+
+        shape_keys: Şekil anahtarları
+        shape_keys_factor: Şekil anahtarı oranı
+        shape_keys_factor_tooltip: Şekil anahtarının ne kadar uygulanacağı (0 = etkisiz, 1 = tam)
+        relative: Göreli
+        relative_tooltip: Dönüşümleri mevcut değerlerin üstüne ekler
+
+        context:
+            add: Şekil anahtarı ekle...
+            add_to: "\"%s\" şekil anahtarını ekle"
+            remove: Bu şekil anahtarını sil
+            children: Alt parçalara uygula
+
+        limb:
+            absolute_brighness: Mutlak parlaklık
+            glow: Uzuv parlaması
+            color: Uzuv rengi
+            fixed: Hareketi sabitle
+
+    image:
+        crop: Kırpma
+        left: Sol
+        right: Sağ
+        top: Üst
+        bottom: Alt
+        thickness: Kalınlık
+        thickness_tooltip: Resme kalınlık verir.
+        resize_crop: Kırpınca boyutlandır
+        dimensions: "Boyut (%spx, %spx)"
+        no_texture: Doku seçilmedi...
+        offset_x: X kaydırma
+        offset_y: Y kaydırma
+        rotation: Doku dönüşü
+        keying: Şeffaf arka plan
+        keying_tooltip: Bu morph'un çizildiği yerdeki rengi siler. Minema'nın "alfa kullan" seçeneğiyle, ek video programı olmadan şeffaf arka planlı kayıt almaya yarar
+        shadow: Gölge
+        shadow_tooltip: Optifine shader'larında bu resim gölge düşürsün mü (büyük resimlerin kendini gölgelemesini düzeltebilir). Optifine yoksa etkisizdir
+        remove_parent_space_effects: Üst dönüşümü yok say
+        remove_parent_space_effects_tooltip: Bağlı olduğu parçanın dönüş ve ölçeğini yok sayar. Kapalıyken "Oyuncuya bak" ile birlikte bozuk görünebilir.
+
+    sequencer:
+        duration: Süre
+        random: Rastgele
+        ignore_animation_length: "Zaman çizelgesinde yok say"
+        ignore_animation_length_tooltip: "Kayıt düzenleyicinin zaman çizelgesinde bu sıralayıcının süresini göstermez. Çok uzun ağız animasyonları için kullanışlıdır."
+        set_duration: Süreyi aktar
+        set_duration_tooltip: "Açıkken hesaplanan süre, \"canlandır\" özelliğini destekleyen seçili morph'a aktarılır; asıl süre \"1\" olur"
+        reverse: Ters
+        no_morph: (morph yok)
+        morphs: Morph'lar
+        random_order: Rastgele sıra
+        truly_random_order: Tam rastgele
+        keep_progress: İlerlemeyi koru
+        ticks: tick
+        add_part_tooltip: Listeye morph ekler. Ctrl basılıyken seçilinin arkasına, değilse en sona eklenir.
+        loop: Döngü
+        loop_tooltip: Döngü sayısı, 0 sonsuz demektir.
+        loop_offset: Döngü kayması
+        loop_offset_count: Kayma sayısı
+        end_point: Bitiş noktası
+        end_point_tooltip: Sıralayıcının bitiş noktası. Rastgele açıkken döngüleri saymak için de kullanılır.
+
+        preview_tick: Sıralayıcının önizlenen tick'i
+
+        generate_morph: Morph üret
+        generate_morph_tooltip: Şu anki önizlemeden morph üretir
+
+        keys:
+            toggle: Önizlemeyi oynat/duraklat
+            stop: Önizlemeyi durdur
+
+    particle:
+        tooltip: Genel özellikler
+        emission: Yayılma özellikleri
+        morph: Morph özellikleri
+        vanilla: Minecraft özellikleri
+        common: Ortak özellikler
+
+        type: Parçacık türü
+        types:
+            vanilla: Minecraft
+            morph: Morph
+
+        pick_type: Tür seç
+        pick_type_tooltip: Morph'un hareket türünü seç
+
+        particle: Parçacık seç
+        frequency: Sıklık
+        dx: X kayması
+        dy: Y kayması
+        dz: Z kayması
+        speed: Hız
+        count: Adet
+        local_rotation: Yerel dönüş
+        local_rotation_tooltip: Gövde parçasına bağlıyken Minecraft parçacıkları parçanın dönüşüne göre yayılır, kapalıyken dünyaya göre yayılır
+        args: Ek değerler
+
+        fade: Solma
+        maximum: En fazla
+        cap: Kapasite
+
+    snowstorm:
+        variables: Değişkenler
+        expression: Matematik ifadesi
+
+        title: Parçacıklar
+        mode: Mod
+        add_modal: "Yeni boş parçacık efektinin adını yaz:"
+        dupe_modal: "Bu efektin kopyası için yeni bir isim yaz:"
+        remove_modal: "Bu parçacık efektini kalıcı olarak silmek istediğine emin misin?"
+
+        open_tooltip: Parçacık efekti yöneticisi
+        save_tooltip: Efekti kaydet
+        add_tooltip: Yeni efekt oluştur
+        dupe_tooltip: Efekti çoğalt
+        remove_tooltip: Efekti sil
+        remove_factory_tooltip: Hazır gelen efektler silinemez...
+        folder_tooltip: Efekt klasörünü aç
+
+        keys:
+            category: Parçacık düzenleyici
+            save: Efekti kaydet
+
+        general:
+            title: Genel
+            pick: Doku seç
+
+            play_playing: Oynuyor
+            play_paused: Duraklatıldı
+
+            identifier: Efektin kimliği. Görünen isim olarak kullanılabilir, Bedrock sürümünde efektin ID'sidir
+
+            particles_opaque: Opak
+            particles_alpha: Alfa
+            particles_blend: Karışım
+            particles_additive: Eklemeli
+
+        particle_morph:
+            title: Morph
+            enabled: Etkin
+            render_texture: Dokuyu da çiz
+
+        space:
+            title: Parçacık uzayı
+
+            position: Yerel konum
+            position_tooltip: Parçacıklar varlığın uzayında hareket eder.
+            rotation: Yerel dönüş
+            rotation_tooltip: Parçacıkların dönüşü varlığın uzayında hesaplanır. Yerel konum da açık olmalı.
+            scale: Yerel ölçek
+            scale_tooltip: Parçacıkları hedefin ölçeğine göre büyütür. Yerel konum ve dönüşle en iyi çalışır. Çarpışmayla iyi çalışmaz!
+            direction: Yerel yön
+            direction_tooltip: Yön vektörünü doğuş anında bir kez hedefin dönüşüne göre çevirir.
+            acceleration: Yerel ivme
+            acceleration_tooltip: İvme vektörünü ömür boyunca hedefin dönüşüne göre çevirir.
+            gravity: Yer çekimi
+            scale_billboard: Dokuyu ölçekle
+            scale_billboard_tooltip: Parçacığın doku boyutunu hedefin ölçeğine göre değiştirir.
+            object_velocity_title: Nesne
+            linear_velocity: Hız
+            linear_velocity_tooltip: Parçacığa nesnenin hareketinden gelen bir başlangıç hızı verir. Snowstorm morph'unun konum değişimi bu değerle çarpılıp doğuş anındaki hıza eklenir.
+            angular_velocity: Açısal hız
+            angular_velocity_tooltip: Snowstorm morph'unun dönüş değişimi bu değerle çarpılıp doğuş anındaki hıza eklenir. Yarıçap, gövde parçasının konumudur.
+
+        initialization:
+            title: Başlangıç ifadeleri
+
+            emitter_expression_title: Yayıcı ifadeleri (Bedrock)
+            create: Oluşturma ifadesi, yayıcı başlarken çalışır
+            update: Güncelleme ifadesi, her tick çalışır
+
+            particle_expression_title: Parçacık ifadeleri (Blockbuster)
+            particle_update_expression: Her parçacık için ayrı çalışan ifade. Değişkenler parçacığa özeldir
+
+        rate:
+            title: Doğma hızı
+
+            instant: Anlık
+            steady: Sürekli
+
+            spawn_rate: Saniyede kaç parçacık çıkacağını belirleyen ifade
+            max_particles: Aynı anda en fazla kaç parçacık olacağı
+            particles: Bir seferde kaç parçacık çıkacağı
+
+        lifetime:
+            title: Yayıcının ömrü
+
+            expression: İfade
+            looping: Döngü
+            once: Bir kez
+
+            active_expression: Sonucu sıfır değilse yayıcıyı yeniden başlatan ifade
+            active_looping: Bir turun dinlenmeden önce ne kadar etkin kalacağını belirleyen ifade
+            active_once: Tek turun ne kadar etkin kalacağını belirleyen ifade
+
+            expiration_expression: Sonucu sıfır değilse yayıcıyı durduran ifade
+            sleep_time: Yayıcının sonraki turdan önce ne kadar dinleneceğini belirleyen ifade
+
+        shape:
+            title: Yayıcının şekli
+
+            shape: Şekil
+            point: Nokta
+            box: Kutu
+            sphere: Küre
+            disc: Disk
+            aabb: Varlığın çarpışma kutusu
+
+            offset: Kayma
+            direction: Yön
+            direction_outwards: Dışa
+            direction_inwards: İçe
+            direction_vector: Vektör
+
+            surface: Yüzey
+            surface_tooltip: Parçacıklar şeklin yüzeyinde doğar
+
+            box_size: Kutu boyutu
+
+            normal: Normal
+            radius: Yarıçap
+
+        motion:
+            title: Hareket
+
+            dynamic: Dinamik
+            parametric: Parametrik
+
+            position: Konum
+            position_speed: Başlangıç hızı
+            speed: Hız
+            acceleration_title: İvme
+            acceleration_x: X ivmesi
+            acceleration_y: Y ivmesi
+            acceleration_z: Z ivmesi
+            position_drag_title: Hava direnci
+            position_drag: Hareket direnci
+
+            rotation: Dönüş
+            rotation_angle: Başlangıç dönüşü
+            rotation_speed: Başlangıç dönüş hızı
+            rotation_acceleration: Dönüş ivmesi
+            rotation_drag: Dönüş direnci
+
+        expiration:
+            title: Parçacığın ömrü
+
+            expression: İfade
+            expression_tooltip: Sonuç sıfır olduğu sürece parçacık yaşar
+            max: En fazla
+            max_tooltip: Parçacığın saniye olarak ömrü
+
+            kill_plane: Yok etme düzlemi
+            kill_plane_tooltip: Ax + By + Cz + D = 0 biçiminde bir düzlem yaz. Parçacık bu düzlemi geçince yok olur
+
+            in_blocks: Bu blokların içinde yok ol
+            not_in_blocks: Bu blokların dışında yok ol
+
+        appearance:
+            title: Doku
+
+            regular: Normal
+            animated: Animasyonlu
+
+            camera_facing:
+                label: Bakış modu
+
+                direction_x: X yönü
+                direction_y: Y yönü
+                direction_z: Z yönü
+                direction_mode:
+                    motion: Hareket
+                    custom: Özel yön
+                    direction_x_tooltip: Özel X yönü
+                    direction_y_tooltip: Özel Y yönü
+                    direction_z_tooltip: Özel Z yönü
+                    speed_threshold_tooltip: Hız eşiği
+                lookat_xyz: Kameraya bak XYZ
+                lookat_y: Kameraya bak Y
+                lookat_direction: Yöne bak
+                rotate_xyz: Dön XYZ
+                rotate_y: Dön Y
+                emitter_xy: Yayıcının XY düzlemi
+                emitter_xz: Yayıcının XZ düzlemi
+                emitter_yz: Yayıcının YZ düzlemi
+
+            size: Boyut
+            width: Genişlik
+            height: Yükseklik
+
+            mapping: UV eşleme
+            uv_x: Doku X koordinatı ifadesi
+            uv_y: Doku Y koordinatı ifadesi
+            uv_w: Doku karesinin genişliği
+            uv_h: Doku karesinin yüksekliği
+            step_x: Kare başına X adımı
+            step_y: Kare başına Y adımı
+            fps: Saniyedeki animasyon karesi
+            max: Animasyondaki en fazla kare
+            stretch: Yay
+            stretch_tooltip: Doku animasyonunu parçacığın ömrüne yayar
+            loop: Döngü
+            loop_tooltip: Son kareye gelince animasyonu başa sarar
+
+        lighting:
+            title: Renk ve ışık
+
+            lighting: Işıklandırma
+            lighting_tooltip: Minecraft'ın gölgesini kullanır. Kapalıyken parçacıklar parlar.
+
+            solid: Düz renk
+            expression: İfade
+            gradient: Renk geçişi
+
+            interpolant_tooltip: Renk geçişinin ilerleme ifadesi
+            range_tooltip: Renk geçişinin aralığı
+
+            red: Kırmızı
+            green: Yeşil
+            blue: Mavi
+            alpha: Alfa
+
+            context:
+                add_stop: Renk ekle
+                remove_stop: Rengi sil
+
+        collision:
+            title: Çarpışma
+
+            enabled: Etkin
+            condition_tooltip: Sonuç doğruysa, sıfır değilse ya da boşsa çarpışmayı açar
+            realistic_collision: Gerçekçi çarpışma
+            preserve_energy: Enerjiyi koru
+            preserve_energy_tooltip: Çarpışmadan sonra parçacığın hızını korur
+            entity_collision: Varlıklarla çarpışma
+            momentum: Varlık çarpışmasında momentum
+            realistic_collision_drag: Gerçekçi çarpışma direnci
+            realistic_collision_drag_tooltip: Parçacık çarpışmayı bırakınca direnç sıfırlanır. Yüksek dirençte parçacıkların hızlanıp uçmasını da düzeltir.
+            drag: Parçacık bloklara çarpınca uygulanan yavaşlama
+            rotation_drag: Çarpınca dönüşe uygulanan yavaşlama. Dokunun dönüşünü yavaşlatır.
+            bounciness: Sekme, çarpışmadan sonraki ivmeyi çarpar
+            random_direction: Yön vektörünü rastgele değiştirir. Hızı etkilemez.
+            damping:
+                title: Sönümleme
+                strength: Çarpınca hızı azaltır. 0 ile 1 arasında olmalı. 1 hızı tamamen keser
+                randomness: Sönümlemeyi rastgeleleştir
+
+            split_particle:
+                title: Parçacığı böl
+
+                count: Çarpınca parçacığı bu kadar parçaya böler, hız da parça sayısına bölünür
+                speed_threshold: Bölünmenin başlayacağı hız eşiği
+
+            radius: Parçacığın çarpışma yarıçapı
+            expire: Dokununca yok ol
+            expiration_delay: Yok olmayı geciktirir. Tick olarak yazılır, 20 = 1 saniye
+
+            appearance:
+                title: Çarpışmadaki doku
+            lighting:
+                title: Çarpışmadaki renk ve ışık
+
+    record_morph:
+        random_skip: Rastgele atlama
+
+    structure_morph:
+        lighting: Işıklandırma
+        anchor: Bağlantı noktası
+
+    tracker_morph:
+        name: İzleyici
+        label:
+            title: İsim
+        type:
+            title: Tür
+            aperture_tracker: Morph izleme
+            apcam: Aperture düzenleyicisi
+        hidden: İşareti gizle
+
+        aperture_tracker:
+            combine_tracking: Otomatik ekle
+            combine_tracking_tooltip: (Aperture izleme için) Bu isim daha önce izlendiyse ve yeni izleyici eskisinin bittiği karenin hemen ardından başlıyorsa, izleme verisini eskisinin sonuna ekler.
+
+    light_morph:
+        name: Işık
+        light_value: Işık değeri
+        light_value_tooltip: Çalışması için Optifine kurulu ve dinamik ışıklar "güzel" olmalı. Işığın gücünü belirler.
+
+    betterlights_morph:
+        name: BetterLights
+        sponsored_title: Destekleyen...
+        sponsored_tooltip: "Bağışlarla yapıldı. Teşekkürler!"
+        enable_always: Her zaman etkin
+        enable_always_tooltip: Blockbuster ayarlarındaki {config.better_lights.enable_better_lights} kapalı olsa bile morph'u açar.
+        not_installed_message: Bu morph için BetterLights modu gerekli.
+        mod_page_button: Mod sayfasını aç
+        options:
+            enabled: Etkin
+            direction: Yön
+            directionx_tooltip: X
+            directiony_tooltip: Y
+            directionz_tooltip: Z
+            color: Işık rengi
+            intensity_tooltip: Işık yoğunluğu
+            distance_tooltip: Işık mesafesi
+            innerangle_tooltip: İç açı
+            outerangle_tooltip: Dış açı
+            shadows:
+                title: Gölge
+                enabled: Etkin
+                fov_offset_tooltip: Gölge kamerasının görüş açısı farkı.
+                distance_tooltip: Gölge mesafesi
+            flare_effect:
+                title: Parlama efekti
+                enabled: Etkin
+                size_offset_tooltip: Boyut farkı
+                falloff_distance_tooltip: Azalma mesafesi
+                start_angle_tooltip: Başlangıç açısı
+                end_angle_tooltip: Bitiş açısı
+                angle_factor_offset_tooltip: Açı oranı farkı
+                intensity_tooltip: Yoğunluk
+            volumetric_fog_effect:
+                title: Hacimsel sis efekti
+                enabled: Etkin
+                scattering_albedo_tooltip: Saçılma
+                density_tooltip: Yoğunluk
+                anisotropy_tooltip: Yön bağımlılığı
+                samples_tooltip: Örnek sayısı
+
+    texture:
+        title: Doku yöneticisi
+        subtitle: Minecraft'ın oyun sırasında yüklediği dokuları buradan görüp yönetebilirsin
+        linear: Yumuşak
+        linear_tooltip: Açıkken doku yumuşak görünür
+        mipmap: Mipmap
+        mipmap_tooltip: Açıkken uzaktan daha temiz görünür
+        replace: Değiştir
+        replace_modal: "Yerine geçecek, {l}önceden yüklenmiş{r} dokunun konumunu yaz:"
+        export: Dokuyu kaydet
+        export_modal: "Doku {7}%s{r} adıyla kaydedildi!"
+        export_error: "Doku kaydedilemedi... Hatanın nedeni log dosyasında!"
+        open_folder: "Klasörü aç..."
+        copy: "Seçili dokunun konumunu kopyala (alan:yol)"
+
+    gun:
+        title: Silah ayarları
+        fire_props: Ateşleme özellikleri
+        projectile_props: Mermi özellikleri
+        impact_props: Çarpma özellikleri
+        transforms: Dönüşümler
+        transforms_first_person: Dönüşümler (1. şahıs)
+
+        default_morph: Normal morph
+        fire_morph: Ateşleme morph'u
+        fire_command: Ateşleyince komut
+        delay: Gecikme
+        projectiles: Mermi sayısı
+        scatter: Saçılma
+        scatter_x: Yatay saçılma
+        scatter_y: Dikey saçılma
+        launch: Oyuncuyu fırlat
+        ammo_stack: Ateşleyince harcanacak eşyayı belirler. Hayatta kalma modunda bu eşyadan yeterince yoksa silah ateşlenmez.\n\nBunu cephane olarak düşünebilirsin.
+
+        projectile_morph: Mermi morph'u
+        tick_command: Tick komutu
+        ticking: Komut aralığı
+        life_span: Ömür
+        yaw: Sağa/sola dönsün
+        pitch: Yukarı/aşağı dönsün
+        sequencer: Sıralayıcı
+        random: Rastgele
+        hitbox_x: Çarpışma kutusu X
+        hitbox_y: Çarpışma kutusu Y
+        speed: Hız
+        friction: Sürtünme
+        gravity: Yer çekimi
+        fade_in: Belirme
+        fade_out: Kaybolma
+
+        aim_options: Gelişmiş ayarlar
+        static_recoil: Sabit geri tepme
+        static_recoil_tooltip:
+            |
+                Açıkken oyuncunun bakış yönüne her seferinde en düşük X ve Y geri tepmesi eklenir.
+
+                Kapalıyken en düşük ve en yüksek değerler arasında rastgele bir sayı eklenir.
+        recoil_x: Geri tepme X
+        recoil_y: Geri tepme Y
+        recoil_min: En düşük geri tepme
+        recoil_max: En yüksek geri tepme
+
+        arm_pose: Ateş etme pozu
+        arm_shooting_pose: Ateş ederken aç
+        arm_shooting_pose_tooltip: Açıkken ateş edince karakterin kolları yay tutar gibi durur
+        arm_shooting_pose_always: Pozu koru
+        arm_shooting_pose_always_tooltip: Açıkken kollar her zaman yay tutar gibi durur
+
+        shooting_offset: Çıkış noktası
+        shooting_offset_tooltip: Merminin kafanın dönüşüne göre nereden çıkacağını belirleyen XYZ değerleri
+        shooting_offset_x: Çıkış noktası X
+        shooting_offset_y: Çıkış noktası Y
+        shooting_offset_z: Çıkış noktası Z
+
+        inventory_morph: Envanter morph'u
+        crosshair_morph: Nişangah morph'u
+        hands_morph: El morph'u
+        reload_morph: Şarjör değiştirme morph'u
+        overlay_morph: Yakınlaştırma kaplaması
+
+        hide_crosshair_on_zoom: Yakınlaşınca gizle
+        use_inventory_morph: Morph'u aç
+        hide_hands_on_zoom: Yakınlaşınca gizle
+        use_zoom_overlay_morph: Morph'u aç
+
+        zoom_factor: Yakınlaştırma
+        zoom_factor_tooltip: Yakınlaştırma oranı. Büyüdükçe görüş açısı {7}0{r} dereceye yaklaşır, {7}0.5{r} şu anki görüş açının yaklaşık {7}yarısıdır{r}
+        ammo: Cephane
+        ammo_tooltip: Şarjör değiştirmeden kaç kez ateş edilebileceği (şarjör değiştirme açıksa)
+        reloading: Şarjör değiştirme
+        use_reloading: Şarjörü aç
+        reloading_time_tooltip: Şarjör değiştirmenin kaç tick süreceği
+        shooting: Ateş etme
+        shoot_when_held: Basılı tutunca ateş et
+        shot_delay_tooltip: Otomatik ateşte atışlar arasındaki süre (tick)
+
+        aim_options_second: Gelişmiş ayarlar (2. sayfa)
+        destroyed_command: Silah kırılınca komut
+        melee_command: Yakın saldırıda komut
+        reload_command: Şarjör değişince komut
+        zoom_on_command: Yakınlaşınca komut
+        zoom_off_command: Uzaklaşınca komut
+
+        melee_damage: Yakın saldırı hasarı
+        mouse_zoom: Yakınlaşınca fare hassasiyeti
+        durability: Dayanıklılık
+        prevent_left_click: Blok kırmayı engelle
+        prevent_right_click: Etkileşimi engelle
+        prevent_entity_attack: Varlıklara vurmayı engelle
+
+        impact_morph: Çarpma morph'u
+        impact_delay: Çarpma gecikmesi
+        impact_command: Çarpınca komut
+        impact_entity_command: Varlığa çarpınca komut
+        vanish: Yok ol
+        bounce: Sek
+        sticks: Saplan
+        hits: Vuruş sayısı
+        damage: Hasar
+        knockback_horizontal: Yatay itme, 0 itmez. Büyüdükçe varlık daha uzağa savrulur
+        knockback_vertical: Dikey itme, 0 itmez. Büyüdükçe varlık daha yükseğe savrulur. Yatay itme 0 ise çalışmaz
+        bounce_factor: Oran
+        vanish_command: Yok olunca komut
+        vanish_delay: Yok olma gecikmesi
+        penetration: Merminin bloğun ne kadar içine gireceği (yalnız Saplan açıkken çalışır)
+        collision: Çarpışma
+        ignore_blocks: Blokları yok say
+        ignore_blocks_tooltip: Mermiler sekmek ya da saplanmak yerine blokların içinden geçer
+        ignore_entities: Varlıkları yok say
+        ignore_entities_tooltip: Mermiler hasar vermeden, itmeden ve komut çalıştırmadan varlıkların içinden geçer
+
+        gun_transforms: Silah dönüşümleri
+        projectile_transforms: Mermi dönüşümleri
+
+        category:
+            motion: Hareket
+            hitbox: Çarpışma kutusu
+            timers: Süreler
+            rotation: Dönüş
+            transition: Geçiş
+
+        keys:
+            cycle: Paneller arasında geç
+
+    immersive_editor:
+        hide_outer_panel: Dış ekranı gizlemek için F1'e bas
+
+        keys:
+            category: Oyun içi düzenleyici
+            toggle_outer_panel: Dış ekranı göster/gizle
+
+    interpolations:
+        linear: Doğrusal
+        quad_in: Karesel giriş
+        quad_out: Karesel çıkış
+        quad_inout: Karesel giriş/çıkış
+        cubic_in: Kübik giriş
+        cubic_out: Kübik çıkış
+        cubic_inout: Kübik giriş/çıkış
+        exp_in: Üstel giriş
+        exp_out: Üstel çıkış
+        exp_inout: Üstel giriş/çıkış
+
+    aperture:
+        config:
+            title: Sahne
+
+            detach: Sahneyi ayır
+            reload: Aktörleri yenile
+            actions: Eylemleri önizle
+            stop_scene: Kapatınca sahneyi durdur
+            reload_scene: Sahneyi yenile
+
+        keys:
+            category: Oyuncu kaydı düzenleyici
+            toggle_list: Kayıt listesini aç/kapat
+            toggle_editor: Kayıt düzenleyiciyi aç/kapat
+            detach_scene: Sahneyi ayır
+            reload_scene: Sahneyi yenile
+
+            add_morph_action: Morph eylemi ekle
+
+        modifiers:
+            tracker: İzleyici
+            tracker_description: Kamerayı sahnedeki "Aperture düzenleyicisi" türündeki izleyici morph'a bağlar
+
+            panels:
+                tracker_tooltip: İzleyici morph'un adını yaz (türü "Aperture düzenleyicisi" olmalı)
+                main_cam: Ana kamera olarak
+                main_cam_tooltip: Açıkken bu düzenleyiciden önceki bütün kamera dönüşümleri izleyicinin uzayında yeniden hesaplanır, kapalıyken yalnız koordinatlar değişir
+                look_at: Ona bak
+                look_at_tooltip: Kamera izleyiciye bakar. Bu, {gui.aperture.modifiers.panels.main_cam} seçeneğini kapatır.

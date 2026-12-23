@@ -102,9 +102,15 @@ public class GuiImmersiveEditor extends GuiBase
     @Override
     public void onGuiClosed()
     {
+        /* closeScreen() clears lastScreen */
+        GuiScreen last = this.lastScreen;
+
         this.closeScreen();
 
-        this.lastScreen.onGuiClosed();
+        if (last != null)
+        {
+            last.onGuiClosed();
+        }
     }
 
     @Override
@@ -123,11 +129,15 @@ public class GuiImmersiveEditor extends GuiBase
 
         this.morphs.finish();
 
-        this.mc.currentScreen = this.lastScreen;
-        ScaledResolution scaledresolution = new ScaledResolution(this.mc);
-        int i = scaledresolution.getScaledWidth();
-        int j = scaledresolution.getScaledHeight();
-        this.lastScreen.setWorldAndResolution(this.mc, i, j);
+        /* When the connection is lost, there is nothing to return to */
+        if (this.mc.player != null && this.mc.world != null)
+        {
+            this.mc.currentScreen = this.lastScreen;
+            ScaledResolution scaledresolution = new ScaledResolution(this.mc);
+            int i = scaledresolution.getScaledWidth();
+            int j = scaledresolution.getScaledHeight();
+            this.lastScreen.setWorldAndResolution(this.mc, i, j);
+        }
 
         this.mc.gameSettings.thirdPersonView = this.lastTPS;
         /* if the server connection is terminated unexpectedly,

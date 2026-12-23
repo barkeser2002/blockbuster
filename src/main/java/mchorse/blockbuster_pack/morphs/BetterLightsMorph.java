@@ -262,15 +262,22 @@ public class BetterLightsMorph extends BetterLightsMorphTemplate implements IAni
         GL11.glTranslated(x, y, z);
 
         Matrix4d[] transformation = MatrixUtils.getTransformation();
-        transformation[1].transpose();
-        this.rotation.set(transformation[1]);
+
+        if (transformation != null)
+        {
+            transformation[1].transpose();
+            this.rotation.set(transformation[1]);
+        }
+
         /* rendered not in first person */
         if (renderedInThirdPerson || lastItemHolder == null && (!itemRendering || itemTransformType == ItemCameraTransforms.TransformType.GROUND))
         {
-            this.position.x = (float) transformation[0].m03;
-            this.position.y = (float) transformation[0].m13;
-            this.position.z = (float) transformation[0].m23;
-
+            if (transformation != null)
+            {
+                this.position.x = (float) transformation[0].m03;
+                this.position.y = (float) transformation[0].m13;
+                this.position.z = (float) transformation[0].m23;
+            }
         }
         /* for rendering in first person */
         else if (renderedInHands)

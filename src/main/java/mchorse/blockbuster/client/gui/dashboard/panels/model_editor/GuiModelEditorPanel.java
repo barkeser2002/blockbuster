@@ -1,5 +1,6 @@
 package mchorse.blockbuster.client.gui.dashboard.panels.model_editor;
 
+import mchorse.mclib.client.gui.utils.GuiTheme;
 import mchorse.blockbuster.Blockbuster;
 import mchorse.blockbuster.ClientProxy;
 import mchorse.blockbuster.CommonProxy;
@@ -299,10 +300,24 @@ public class GuiModelEditorPanel extends GuiBlockbusterPanel
      */
     public void rebuildModel()
     {
-        ModelPose oldPose = this.renderModel.pose;
+        ModelCustom newModel = this.buildModel();
 
-        this.renderModel.delete();
-        this.renderModel = this.buildModel();
+        /* Keep the old model on the screen if the new one couldn't be built */
+        if (newModel == null)
+        {
+            this.dirty();
+
+            return;
+        }
+
+        ModelPose oldPose = this.renderModel == null ? this.pose : this.renderModel.pose;
+
+        if (this.renderModel != null)
+        {
+            this.renderModel.delete();
+        }
+
+        this.renderModel = newModel;
         this.modelRenderer.model = this.renderModel;
 
         if (this.model != null)
@@ -368,7 +383,11 @@ public class GuiModelEditorPanel extends GuiBlockbusterPanel
         this.options.fillData(model);
 
         this.setPose("standing", true);
-        this.setLimb(this.model.limbs.keySet().iterator().next());
+
+        if (!this.model.limbs.isEmpty())
+        {
+            this.setLimb(this.model.limbs.keySet().iterator().next());
+        }
     }
 
     /**
@@ -407,35 +426,35 @@ public class GuiModelEditorPanel extends GuiBlockbusterPanel
     {
         if (this.models.isVisible())
         {
-            this.openModels.area.draw(0xaa000000);
+            this.openModels.area.draw(GuiTheme.pick(GuiTheme.PANEL, 0xaa000000));
         }
         else if (this.poses.isVisible())
         {
-            this.openPoses.area.draw(0xaa000000);
+            this.openPoses.area.draw(GuiTheme.pick(GuiTheme.PANEL, 0xaa000000));
         }
         else if (this.options.isVisible())
         {
-            this.openOptions.area.draw(0xaa000000);
+            this.openOptions.area.draw(GuiTheme.pick(GuiTheme.PANEL, 0xaa000000));
         }
 
         if (this.modelRenderer.swinging)
         {
-            this.running.area.draw(0x66000000);
+            this.running.area.draw(GuiTheme.pick(GuiTheme.withAlpha(GuiTheme.accent(), 0x66), 0x66000000));
         }
 
         if (this.held)
         {
-            this.items.area.draw(0x66000000);
+            this.items.area.draw(GuiTheme.pick(GuiTheme.withAlpha(GuiTheme.accent(), 0x66), 0x66000000));
         }
 
         if (this.modelRenderer.aabb)
         {
-            this.hitbox.area.draw(0x66000000);
+            this.hitbox.area.draw(GuiTheme.pick(GuiTheme.withAlpha(GuiTheme.accent(), 0x66), 0x66000000));
         }
 
         if (this.modelRenderer.looking)
         {
-            this.looking.area.draw(0x66000000);
+            this.looking.area.draw(GuiTheme.pick(GuiTheme.withAlpha(GuiTheme.accent(), 0x66), 0x66000000));
         }
 
         super.draw(context);

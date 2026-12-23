@@ -60,7 +60,7 @@ public class GunShootHandler
     @SideOnly(Side.CLIENT)
     private void handleShootKey(Minecraft mc, ItemStack stack)
     {
-        GunProps props = NBTUtils.getGunProps(stack);
+        GunProps props = NBTUtils.getCachedGunProps(stack);
 
         if (KeyboardHandler.gunShoot.isKeyDown())
         {
@@ -87,7 +87,7 @@ public class GunShootHandler
     @SideOnly(Side.CLIENT)
     private void handleReloading(Minecraft mc, ItemStack stack)
     {
-        GunProps props = NBTUtils.getGunProps(stack);
+        GunProps props = NBTUtils.getCachedGunProps(stack);
 
         if (KeyboardHandler.gunReload.isKeyDown() && canBeReloaded && props.state == ItemGun.GunState.READY_TO_SHOOT)
         {

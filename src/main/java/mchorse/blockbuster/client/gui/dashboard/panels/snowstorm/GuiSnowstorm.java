@@ -1,5 +1,6 @@
 package mchorse.blockbuster.client.gui.dashboard.panels.snowstorm;
 
+import mchorse.mclib.client.gui.utils.GuiTheme;
 import mchorse.blockbuster.Blockbuster;
 import mchorse.blockbuster.ClientProxy;
 import mchorse.blockbuster.client.gui.dashboard.GuiBlockbusterPanel;
@@ -344,8 +345,8 @@ public class GuiSnowstorm extends GuiBlockbusterPanel
 
         if (this.modal.isVisible())
         {
-            this.open.area.draw(ColorUtils.HALF_BLACK);
-            this.modal.area.draw(ColorUtils.HALF_BLACK);
+            this.open.area.draw(GuiTheme.pick(GuiTheme.PANEL, ColorUtils.HALF_BLACK));
+            this.modal.area.draw(GuiTheme.pick(GuiTheme.PANEL, ColorUtils.HALF_BLACK));
         }
     }
 }

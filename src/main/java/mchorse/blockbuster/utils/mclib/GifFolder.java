@@ -29,7 +29,7 @@ public class GifFolder extends File
         String path = this.getPath();
         Long last = lastModified.get(path);
 
-        if (last != null && last <= this.lastModified())
+        if (last != null && last == this.lastModified())
         {
             this.gif = cache.get(path);
         }
@@ -37,15 +37,15 @@ public class GifFolder extends File
         {
             try
             {
-                InputStream in = new FileInputStream(pathname);
+                try (InputStream in = new FileInputStream(pathname))
+                {
+                    this.gif = GifDecoder.read(in);
+                }
 
-                this.gif = GifDecoder.read(in);
-
-                in.close();
                 cache.put(path, this.gif);
                 lastModified.put(path, this.lastModified());
             }
-            catch (IOException e)
+            catch (IOException | RuntimeException e)
             {
                 this.gif = null;
                 cache.remove(path);

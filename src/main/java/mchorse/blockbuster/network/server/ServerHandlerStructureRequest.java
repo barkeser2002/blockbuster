@@ -28,7 +28,14 @@ public class ServerHandlerStructureRequest extends ServerMessageHandler<PacketSt
             return structures;
         }
 
-        for (File file : files.listFiles())
+        File[] list = files.listFiles();
+
+        if (list == null)
+        {
+            return structures;
+        }
+
+        for (File file : list)
         {
             String name = file.getName();
 
@@ -77,6 +84,11 @@ public class ServerHandlerStructureRequest extends ServerMessageHandler<PacketSt
      */
     public void sendTemplate(EntityPlayerMP player, String key, Template template)
     {
+        if (template == null)
+        {
+            return;
+        }
+
         NBTTagCompound tag = new NBTTagCompound();
 
         template.writeToNBT(tag);

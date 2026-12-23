@@ -1,5 +1,6 @@
 package mchorse.blockbuster.client.render.tileentity;
 
+import java.util.IdentityHashMap;
 import mchorse.blockbuster.ClientProxy;
 import mchorse.blockbuster.common.tileentity.TileEntityModel;
 import mchorse.mclib.utils.MatrixUtils;
@@ -35,7 +36,19 @@ public class TileEntityModelItemStackRenderer extends TileEntityItemStackRendere
      */
     public static final Map<NBTTagCompound, TEModel> models = new HashMap<NBTTagCompound, TEModel>();
 
+    /**
+     * Same models by tag's identity. Looking up in {@link #models} calculates
+     * the hash of the whole tag (including the morph) every time. It's
+     * cleared every tick, because tags can be changed in place.
+     */
+    private static final IdentityHashMap<NBTTagCompound, TEModel> frameCache = new IdentityHashMap<NBTTagCompound, TEModel>();
+
     private static boolean isRendering;
+
+    public static void clearFrameCache()
+    {
+        frameCache.clear();
+    }
 
     public static boolean isRendering()
     {
@@ -57,7 +70,12 @@ public class TileEntityModelItemStackRenderer extends TileEntityItemStackRendere
 
         if (tag != null)
         {
-            TEModel model = models.get(tag);
+            TEModel model = frameCache.get(tag);
+
+            if (model == null)
+            {
+                model = models.get(tag);
+            }
 
             if (model == null)
             {
@@ -65,8 +83,11 @@ public class TileEntityModelItemStackRenderer extends TileEntityItemStackRendere
                 te.readFromNBT(tag.getCompoundTag("BlockEntityTag"));
 
                 model = new TEModel(te);
-                models.put(tag, model);
+                /* Copied, because the hash of the key must never change */
+                models.put(tag.copy(), model);
             }
+
+            frameCache.put(tag, model);
             
             /*
              * timer in ticks when to remove items that are not rendered anymore
@@ -85,7 +106,14 @@ public class TileEntityModelItemStackRenderer extends TileEntityItemStackRendere
     {
         isRendering = true;
 
-        ClientProxy.modelRenderer.render(model, 0, 0, 0, partialTicks, 0, 0);
+        try
+        {
+            ClientProxy.modelRenderer.render(model, 0, 0, 0, partialTicks, 0, 0);
+        }
+        finally
+        {
+            isRendering = false;
+        }
 
         Minecraft mc = Minecraft.getMinecraft();
         TextureManager manager = mc.getTextureManager();
@@ -93,8 +121,6 @@ public class TileEntityModelItemStackRenderer extends TileEntityItemStackRendere
         manager.bindTexture(TextureMap.LOCATION_BLOCKS_TEXTURE);
         mc.getTextureMapBlocks().setBlurMipmapDirect(false, true);
         mc.getTextureMapBlocks().setBlurMipmap(false, false);
-
-        isRendering = false;
     }
 
     /**

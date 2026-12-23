@@ -288,6 +288,11 @@ public class GuiCustomMorph extends GuiAbstractMorph<CustomMorph>
             });
             this.texture = new GuiButtonElement(mc, IKey.lang("blockbuster.gui.builder.pick_texture"), (b) ->
             {
+                if (this.materials.getCurrentFirst() == null)
+                {
+                    return;
+                }
+
                 ResourceLocation location = this.morph.materials.get(this.materials.getCurrentFirst());
 
                 this.picker.refresh();
@@ -315,6 +320,11 @@ public class GuiCustomMorph extends GuiAbstractMorph<CustomMorph>
         {
             String key = this.materials.getCurrentFirst();
 
+            if (key == null)
+            {
+                return;
+            }
+
             if (rl == null)
             {
                 this.morph.materials.remove(key);
@@ -334,11 +344,15 @@ public class GuiCustomMorph extends GuiAbstractMorph<CustomMorph>
 
             this.materials.clear();
 
-            for (Map.Entry<String, OBJMaterial> entry : morph.model.materials.entrySet())
+            /* Model can be missing, if it was removed or wasn't downloaded yet */
+            if (morph.model != null)
             {
-                if (entry.getValue().useTexture)
+                for (Map.Entry<String, OBJMaterial> entry : morph.model.materials.entrySet())
                 {
-                    this.materials.add(entry.getKey());
+                    if (entry.getValue().useTexture)
+                    {
+                        this.materials.add(entry.getKey());
+                    }
                 }
             }
 

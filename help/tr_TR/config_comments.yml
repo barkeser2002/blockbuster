@@ -1,0 +1,74 @@
+blockbuster.config.comments:
+    general:
+        show_first_time_modal: İlk açılış penceresi panelde gösterilsin mi
+        extra_wubs: Bu ayar hiçbir şey yapmaz. Yoksa yapar mı...?
+        auto_refresh_models: Metamorph ya da Blockbuster ekranı açılınca modeller ve görünümler yenilensin mi?
+        debug_playback_ticks: Sahne oynarken tick'leri log dosyasına yazar
+        green_screen_sky: Arka plan silmek için gökyüzünü tek renk yapar
+        green_screen_sky_color: Chroma gökyüzünün rengi
+        url_skins_sync_download: Açıkken bağlantıdaki görünüm inene kadar oyun bekler, 3B dış katmanlar da çalışır. Kapalıyken arka planda iner ve oyun donmaz
+        add_utility_blocks: Komut bloğu ve yapı bloğu gibi blokları Blockbuster sekmesine ekler
+        bb_gun_sync_distance: 0'dan büyükse mermiler sunucuyla eşitlenir, ama titreyerek ışınlanıyor gibi görünebilir
+
+    model_block:
+        model_block_disable_rendering: Açıkken model blokları çizilmez
+        model_block_disable_item_rendering: Açıkken model bloğu eşyası çizilmez
+        model_block_missing_name_rendering: Model eksikse yolunu gösterir. F3 modunda her zaman görünür.
+        model_block_debug_rendering_f1: Model bloğunun hata ayıklama kutusunu F3 dışında F1 modunda da gösterir.
+        restore: Yanlışlıkla kırılan model bloklarını geri getirebilen eski davranışı açar.
+        reset_on_playback: Açıkken sahne oynamaya başlayınca bütün model blokları sıfırlanır
+
+    recording:
+        recording_countdown: Kayıt geri sayımı (saniye)
+        record_unload_time: Bir kaydın bellekten ne kadar sonra boşaltılacağı (tick)
+        record_unload: Kayıtlar otomatik boşaltılsın mı?
+        record_sync_rate: Kayıt sunucuyla ne sıklıkla eşitlensin?
+        record_attack_on_swipe: El sallama eylemiyle birlikte saldırı da kaydedilsin mi?
+        record_commands: Kayıt sırasında yazılan komutlar kaydedilsin mi?
+        record_chat_prefix: Sohbet eyleminde mesajın başına eklenecek yazı (%%NAME%% aktörün adıyla değişir)
+        record_pause_preview: Resim, poz, kayıt ve sıralayıcı gibi animasyonlu morph'ların önizlemesini açar. Sunucunun performansını etkiler.
+        record_render_debug_paths: Kaydın hata ayıklama yollarını çizer.
+
+    scenes:
+        save_update: Panelden çıkıp sahne kaydedilince, oynuyorsa sahne yeniden yüklensin mi.
+
+    actor:
+        actor_fall_damage: Aktörler düşünce hasar alsın mı?
+        actor_tracking_range: Aktörler ne kadar uzaktan izlensin? Oyunu yeniden başlatmak gerekir.
+        actor_rendering_range: Aktörler ne kadar uzaktan görünsün?
+        actor_always_render: Nerede olursa olsun ve çarpışma kutusu ne kadar olursa olsun aktörü çizer
+        actor_always_render_names: Aktörlerin isim etiketini her zaman gösterir
+        actor_swish_swipe: Aktörler el sallayınca ses çıksın mı?
+        actor_y: Aktörlerin doğru Y değerini kullanmasını sağlar (havada durma ve zıplama sorununu düzeltir, ama Y hareketi sertleşir)
+        actor_disable_riding: Aktöre sağ tıklayıp binmeyi kapatır
+        actor_playback_body_yaw: Kaydedilen gövde dönüşü aktörde oynatılsın mı (Blockbuster 2.1 ve sonrasında alınan kayıtlarda çalışır)
+
+    damage_control:
+        damage_control: Hasar kontrolü açık mı
+        damage_control_distance: Hasar kontrolünün etki yarıçapı
+        damage_control_message: Baktığın blok hasar kontrolü altındaysa uyarı gösterir
+
+    model_folders:
+        path: Ek model klasörünün tam yolu (Windows'ta sürücü harfiyle birlikte)
+
+    snowstorm:
+        depth_sorting: Açıkken parçacıkların diğer yarı saydam parçacıkların arkasında bozuk görünmesini düzeltir. Çok performans ister, yalnız video çekerken aç
+
+    audio:
+        waveform_visible: Ses çalarken ses çubuğu gösterilsin mi
+        waveform_density: Saniye başına kaç piksel dalga gösterileceği
+        waveform_width: Ses çubuğunun genişliği (0 ile 1 arasında)
+        waveform_height: Ses çubuğunun yüksekliği (piksel)
+        waveform_filename: Çalan ses dosyasının adı gösterilsin mi
+        waveform_time: Sesin çalma süresi gösterilsin mi. Bu süre her zaman sahnenin süresiyle aynı olmayabilir!
+        audio_sync: Ses, sunucu ile istemci arasında her zaman eşitlenmeye çalışılsın mı. Sunucuya yeniden girince olan eşitlemeyi etkilemez, sunucudayken başlayan sesler içindir. Sunucu tarafı ayarıdır.
+
+    onion_skin:
+        morph_action_color: Düzenlerken önceki morph'u gösterir
+
+    immersive_editor:
+        model_block: Model bloğunda oyun içi düzenleyici kullanılsın mı
+        record_editor: Aperture kamera düzenleyicisindeyken kayıt düzenleyicide oyun içi düzenleyici kullanılsın mı
+
+    better_lights:
+        enable_better_lights: Bütün morph'larda Better Lights ışığını açar. Better Lights modu yine gereklidir.

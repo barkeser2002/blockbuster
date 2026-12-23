@@ -1,0 +1,7 @@
+# Komut açıklamaları İngilizce gösterilir, yalnız onay soruları çevrildi
+blockbuster:
+    commands:
+        record:
+            remove_modal: "Bu tick'teki eylemleri silmek istediğine emin misin?"
+            remove_all_modal: "\"%s\" kaydındaki bütün eylemleri silmek istediğine emin misin?"
+            delete_modal: "\"%s\" kayıt dosyasını silmek istediğine emin misin?"

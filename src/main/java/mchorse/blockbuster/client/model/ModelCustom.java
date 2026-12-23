@@ -202,7 +202,7 @@ public class ModelCustom extends ModelBiped
             }
             if (rightItem.getItem() instanceof ItemGun)
             {
-                GunProps props = NBTUtils.getGunProps(rightItem);
+                GunProps props = NBTUtils.getCachedGunProps(rightItem);
 
                 if (props.alwaysArmsShootingPose)
                 {

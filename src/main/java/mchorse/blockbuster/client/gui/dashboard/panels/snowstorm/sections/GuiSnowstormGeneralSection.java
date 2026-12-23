@@ -62,6 +62,11 @@ public class GuiSnowstormGeneralSection extends GuiSnowstormSection
                 rl = BedrockScheme.DEFAULT_TEXTURE;
             }
 
+            if (this.scheme == null)
+            {
+                return;
+            }
+
             this.setTextureSize(rl);
             this.scheme.texture = rl;
             this.parent.dirty();
@@ -90,6 +95,11 @@ public class GuiSnowstormGeneralSection extends GuiSnowstormSection
         BedrockComponentAppearanceBillboard component = this.scheme.get(BedrockComponentAppearanceBillboard.class);
 
         if (component == null)
+        {
+            return;
+        }
+
+        if (rl == null)
         {
             return;
         }

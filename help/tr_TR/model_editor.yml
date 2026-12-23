@@ -1,0 +1,124 @@
+blockbuster.gui.me:
+    keys:
+        category: Blockbuster model düzenleyici
+
+        save: Modeli kaydet
+
+    limbs:
+        title: Uzuvlar
+
+        size: Uzuv boyutu
+        size_offset: Boyut payı
+        item_scale: Eşya ölçeği
+        texture: Doku konumu
+        anchor: Bağlantı noktası
+        origin: OBJ/VOX merkezi
+        slot: Zırh yuvası
+
+        color: Renk
+        opacity: Opaklık
+        specular: Parlama rengi (shader'lar için)
+        mirror: Aynala
+        lighting: Işıklandırma
+        shading: Gölgeleme
+        smooth: Pürüzsüz
+        hold: Eşya tutma yuvası
+        none: Yok
+        right: Sağ
+        left: Sol
+
+        appearance: Görünüm
+
+        animation: Animasyonlar
+        holding: Tutma
+        swiping: El sallama
+        looking: Bakış
+        swinging: Yürüme
+        idle: Boşta
+        invert: Ters çevir
+        wheel: Tekerlek
+        wing: Kanat
+        roll: Yuvarlanma
+        cape: Pelerin
+
+        rename: Yeniden adlandır
+        parent: Üst parça
+
+        anchor_modal: "Bağlantı noktasını yaz (her eksen için 0..1):"
+        new_limb: Yeni uzvun adını yaz...
+        last_limb: Son uzvu silemezsin...
+        rename_limb: "Uzvun yeni adını yaz:"
+        parent_limb: "Seçili uzvun bağlanacağı üst uzvu seç..."
+        parent_limb_transform_correction: Dönüşümü düzelt
+        parent_limb_transform_correction_tooltip: Açıkken uzvun pozu, konumu, dönüşü ve ölçeği değişmeyecek biçimde ayarlanır.
+        obj_limb: OBJ/VOX dosyasından gelen uzuvda bu işlem yapılamaz...
+
+        slots:
+            none: Yok
+            head: Kask
+            chest: Göğüslük
+            left_shoulder: Sol omuz
+            right_shoulder: Sağ omuz
+            leggings: Pantolon (gövde)
+            left_leg: Sol bacak
+            right_leg: Sağ bacak
+            left_foot: Sol ayakkabı
+            right_foot: Sağ ayakkabı
+
+        context:
+            anchor_setup: Bağlantı noktasını ayarla...
+            anchor_move: Bağlantı noktasını ayarla ve oraya taşı...
+
+    models:
+        title: Modeller
+        save: Modeli kaydet
+        export: Canlıdan model oluştur
+        name: "Modelin adını yaz:"
+        pick: "Uzuvları alınacak canlıyı seç:"
+        error: "Model oluşturulamadı, bir hata oluştu: %s"
+
+    options:
+        name: Görünen isim
+        texture: Doku boyutu
+        scale: Genel ölçek
+        scale_gui: Arayüz ölçeği
+        default: Varsayılan doku
+        skins: Görünüm klasörü
+        extrusion: 3B katman
+        extrude_max_factor: 3B katmanın en yüksek oranı. HD görünümlerde daha çok piksel kullanır. Büyüdükçe daha çok parça çıkar.
+        extrude_inwards: İçe doğru kalınlık oranı. En yüksek oran büyüdükçe HD görünümün parçaları incelir, bu ayar onları içe doğru kalınlaştırır.
+        provides_obj: OBJ içeriyor
+        provides_mtl: MTL içeriyor
+        legacy_obj: Eski OBJ yükleme
+        legacy_obj_tooltip: Açıkken OBJ modelleri eski yöntemle yüklenir, X ekseninde ters dönme gibi tutarsızlıklar olur.\n\nKapalıyken yeni yöntem kullanılır ve model olması gerektiği gibi görünür.
+        default_texture: Varsayılan dokuyu seç
+
+    poses:
+        title: Pozlar
+        new_pose: "Yeni pozun adını yaz:"
+
+        paste_pose: "Yapıştırılan pozun adını yaz:"
+        import_pose: "Bu poza aktarılacak NBT verisini yaz:"
+        import_pose_tooltip: "Poz özelliklerini NBT etiketinden al"
+        copy_pose: "Seçili uzvun özelliklerinin alınacağı pozu seç."
+        copy_pose_tooltip: "Özellikleri başka bir pozdan kopyala"
+        apply_pose: "Seçili uzvun pozunun uygulanacağı pozları seç."
+        apply_pose_tooltip: "Seçili uzvun pozunu diğer pozlara uygula"
+        rename_pose: "Pozun yeni adını yaz:"
+        standard: "Zorunlu pozlar silinemez..."
+        hitbox: Çarpışma kutusu boyutu
+
+        context:
+            copy: Pozu kopyala
+            paste: Pozu yapıştır
+            rename: Pozu yeniden adlandır
+
+    tooltips:
+        save: Modeli kaydet
+
+        swipe: Kol sallamayı önizle
+        running: Koşma animasyonunu aç/kapat
+        held_items: Eldeki eşyaları göster/gizle
+        hitbox: Çarpışma kutusunu göster/gizle
+        looking: Kafanın bakışını aç/kapat
+        skin: Önizleme görünümünü seç

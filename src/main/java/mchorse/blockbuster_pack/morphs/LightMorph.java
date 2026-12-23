@@ -227,11 +227,14 @@ public class LightMorph extends AbstractMorph implements IAnimationProvider, ISy
         {
             Matrix4d[] transformation = MatrixUtils.getTransformation();
 
-            Matrix4d translation = transformation[0];
+            if (transformation != null)
+            {
+                Matrix4d translation = transformation[0];
 
-            this.position.x = (float) translation.m03;
-            this.position.y = (float) translation.m13;
-            this.position.z = (float) translation.m23;
+                this.position.x = (float) translation.m03;
+                this.position.y = (float) translation.m13;
+                this.position.z = (float) translation.m23;
+            }
         }
         else if (renderedInHands)
         {

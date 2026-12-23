@@ -1,0 +1,70 @@
+# Hata mesajları
+blockbuster.error:
+    actor:
+        not_attached: "{f}Bu kayıt eşyası bir yönetmen bloğuna bağlı değil!"
+
+    commands:
+        load_chunks: Çizim mesafesindeki chunk'ların hepsi yüklenemedi! Ayrıntı log dosyasında.
+
+        restore_texture: "{f}%s{f} dokusu geri getirilemedi, çünkü bu komutla değiştirilmemiş."
+        replace_texture: "{f}%s{f} ve %s{f} dokuları yüklü değil!"
+        replace_texture_one: "{f}%s{f} dokusu yüklü değil!"
+
+        no_player: "{f}%s{f} adlı oyuncu bulunamadı!"
+        no_entity: "{f}%s{f} seçicisine uyan varlık bulunamadı!"
+
+        convert_model: "{f}%s{f} modeli yanlış! {7}steve{f} ya da {7}fred{f} olmalı."
+        convert_skin: "{f}%s{f}/%s{f} görünümü dönüştürülürken hata oluştu: %s{f}"
+        convert_skin_size: "{f}Görünümün boyutu %s{f}x%s{f}. İkinin kuvveti ve 1:1 ya da 2:1 oranında olmalı!"
+
+        item_nbt_empty: "Elinde eşya yok..."
+
+        combining_empty: "{f}{7}[paths...]{r} içinde klasör bulunamadı..."
+        combining_folders_empty: "{f}{7}[paths...]{r} klasörlerinde doku dosyası bulunamadı..."
+
+    scene:
+        playing: "{f}%s{f} sahnesi oynuyor!"
+        stopped: "{f}%s{f} sahnesi durmuş!"
+
+        no_scene: "{f}%s{f} adlı sahne yok."
+
+    model:
+        export:
+            error_save: "{f}Dışa aktarılan model kaydedilemedi!"
+            wrong_type: "{f}%s{f} türü dışa aktarılamaz (çizicisi yok ya da canlı varlık değil)."
+            no_model: "{f}%s{f} modeli OBJ olarak aktarılamadı, model bulunamadı!"
+            obj: "{f}%s{f} modeli dışa aktarılamadı!"
+
+        reload: Modelleri yenilemek için OP olmalısın!
+
+    record:
+        no_action: "{f}%s{f} kaydının %s{f}. tick'inde eylem yok!"
+        not_exist: "{f}%s{f} adlı oyuncu kaydı yok!"
+        tick_out_range: "{f}%s{f}. tick yok! {7}0{r} ile %s{r} arasında olmalı."
+        index_out_range: "{f}%s{f} sırası aralık dışında! {7}0{r} ile %s{r} arasında olmalı."
+        already_empty: "{f}%s{r}. sırada, %s{r} kaydında eylem yok!"
+        wrong_action: "{f}%s{f} türünde eylem yok!"
+        delete_rights: "Bu komut için yetkin yok!"
+        add: "{f}%s{f} türündeki eylem eklenemedi: %s"
+        already_exists: "{f}%s{f} adlı oyuncu kaydı zaten var!"
+        couldnt_save: "{f}%s{f} adlı oyuncu kaydı saklanamadı!"
+        wrong_clean_property: "{f}%s{f} temizlenebilir bir özellik değil!"
+        empty_record: "{f}%s{f} adlı oyuncu kaydı boş!"
+        not_exist_iteration: "{f}%s{f} kaydının %s{f}. yedeği yok!"
+        cant_restore: "{f}Yedek geri getirilemedi, olmaması gereken bir geçici dosya var..."
+        wrong_axis: "{f}\"%s{f}\" geçerli bir eksen değil. {7}x{r} ya da {7}z{r} olmalı!"
+        invalid_math_expression: "\"%s{r}\" geçerli bir matematik ifadesi değil!"
+        wrong_apply_property: "{f}%s{f} uygulanabilir özellik değil!"
+
+    recording:
+        read: "{f}%s{f} kayıt dosyası oynatılamıyor ({7}eski sürüm{f}, {7}bozuk{f} ya da {7}kayıt dosyası değil{f})."
+        logout: "{f}Oyuncu çıktığı için %s{f} kaydı durduruldu!"
+        not_found: "{f}%s{f} kayıt dosyası bulunamadı!"
+        not_recorded: "{f}%s{f} henüz kaydedilmedi!"
+        fill_filename: "{f}{7}Kayıt adı{f} alanını doldur!"
+        empty_filename: "{f}{7}Kayıt adı{f} boşken kayıt alınamaz."
+        empty_record: "{f}%s{f} kaydı boş olduğu için oynatılamıyor!"
+
+    modelblock:
+
+        wrong_property: "{f}Model bloklarının %s{f} özelliği yok!"

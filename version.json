@@ -1,6 +1,7 @@
 {
-    "homepage": "https://curseforge.com/minecraft/mc-mods/blockbuster/",
+    "homepage": "https://github.com/barkeser2002/blockbuster/releases",
     "1.12.2": {
+        "2.7.3": "Athena theme, Turkish translation, performance and crash fixes.",
 		"2.7.1": "This fixes some issues with the BetterLights Morph.",
 		"2.7": "This update was made by Chryfi, which adds the BetterLights Mod integration, dragging of morph action animation in the timeline and many more fixes, features and translation updates also from other contributors.",
 		"2.6.1": "This update was made by Chryfi, which adds some bug fixes and cool features like audio delay.",
@@ -63,8 +64,8 @@
         "1.4.10": "Patch 1.4.10 adds few nice misc. features (model block and OBJ loading without JSON model) which generally should improve UX a bit and simplify decorating set with Blockbuster models/Metamorph morphs, and lay down a foundation for future new features (which involves removing old useless code)."
     },
     "promos": {
-        "1.12.2-latest": "2.6",
-        "1.12.2-recommended": "2.6",
+        "1.12.2-latest": "2.7.3",
+        "1.12.2-recommended": "2.7.3",
         "1.11.2-latest": "1.6.6",
         "1.11.2-recommended": "1.6.6",
         "1.10.2-latest": "1.6.6",

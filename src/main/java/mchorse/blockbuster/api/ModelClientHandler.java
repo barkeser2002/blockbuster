@@ -24,7 +24,18 @@ public class ModelClientHandler extends ModelHandler
     {
         super.addModel(key, loader);
 
-        ModelCustom.MODELS.put(key, loader.loadClientModel(key, this.models.get(key)));
+        final ModelCustom model = loader.loadClientModel(key, this.models.get(key));
+        final ModelCustom old = ModelCustom.MODELS.put(key, model);
+
+        /* Replaced model's display lists would stay in the video memory */
+        if (old != null && old != model)
+        {
+            Minecraft.getMinecraft().addScheduledTask(() ->
+            {
+                old.delete();
+                ModelExtrudedLayer.clearByModel(old);
+            });
+        }
     }
 
     @Override

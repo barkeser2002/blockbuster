@@ -1,5 +1,6 @@
 package mchorse.blockbuster.client.gui.dashboard.panels;
 
+import mchorse.mclib.client.gui.utils.GuiTheme;
 import java.util.List;
 import java.util.function.Consumer;
 
@@ -48,10 +49,10 @@ public abstract class GuiBlockList<T> extends GuiListElement<T>
     @Override
     public void draw(GuiContext context)
     {
-        this.area.draw(0xff333333);
+        this.area.draw(GuiTheme.pick(GuiTheme.PANEL, 0xff333333));
 
-        Gui.drawRect(this.area.x, this.area.y, this.area.ex(), this.area.y + 30, 0x44000000);
-        this.font.drawStringWithShadow(this.title.get(), this.area.x + 10, this.area.y + 11, 0xcccccc);
+        Gui.drawRect(this.area.x, this.area.y, this.area.ex(), this.area.y + 30, GuiTheme.pick(GuiTheme.HEADER, 0x44000000));
+        this.font.drawStringWithShadow(this.title.get(), this.area.x + 10, this.area.y + 11, GuiTheme.pick(GuiTheme.TEXT, 0xcccccc));
 
         super.draw(context);
     }

@@ -19,10 +19,25 @@ import net.minecraft.item.ItemStack;
  */
 public class ServerHandlerGunInteract extends ServerMessageHandler<PacketGunInteract>
 {
+    /**
+     * The client counts the shot delay on its own and may be this many ticks ahead
+     */
+    private static final int DELAY_TOLERANCE = 2;
+
     @Override
     public void run(EntityPlayerMP player, PacketGunInteract packet)
     {
-        interactWithGun(player, player.world.getEntityByID(packet.id), packet.stack);
+        /* The gun is always the one the player holds on the server, what the packet says about it doesn't count */
+        ItemStack stack = player.getHeldItemMainhand().copy();
+        GunProps props = NBTUtils.getGunProps(stack);
+
+        if (props != null && props.storedShotDelay > 0 && props.storedShotDelay <= DELAY_TOLERANCE)
+        {
+            props.storedShotDelay = 0;
+            NBTUtils.saveGunProps(stack, props.toNBT());
+        }
+
+        interactWithGun(player, player, stack);
     }
 
     public static void interactWithGun(EntityPlayerMP player, Entity entity, ItemStack stack)

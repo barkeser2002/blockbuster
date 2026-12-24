@@ -1,5 +1,6 @@
 package mchorse.blockbuster.network.server;
 
+import mchorse.blockbuster.recording.Utils;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
@@ -61,6 +62,11 @@ public class ServerHandlerStructureRequest extends ServerMessageHandler<PacketSt
 
         try
         {
+            if (!Utils.isSafeName(message.name))
+            {
+                return;
+            }
+
             if (!message.name.isEmpty())
             {
                 this.sendTemplate(player, message.name, manager.getTemplate(player.mcServer, new ResourceLocation(message.name)));

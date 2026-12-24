@@ -12,6 +12,11 @@ import java.util.List;
 public class FrameChunk
 {
     /**
+     * More chunks than any real recording has (over five hours of it)
+     */
+    public static final int MAX_CHUNKS = 1000;
+
+    /**
      * List of frame lists. The list to store them all...
      */
     public List<List<Frame>> frames;

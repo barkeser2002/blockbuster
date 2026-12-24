@@ -1,5 +1,6 @@
 package mchorse.blockbuster.aperture.network.server;
 
+import mchorse.mclib.utils.OpHelper;
 import mchorse.blockbuster.CommonProxy;
 import mchorse.blockbuster.aperture.network.common.PacketAudioShift;
 import mchorse.blockbuster.audio.AudioState;
@@ -12,6 +13,11 @@ public class ServerHandlerAudioShift extends ServerMessageHandler<PacketAudioShi
     @Override
     public void run(EntityPlayerMP player, PacketAudioShift message)
     {
+        if (!OpHelper.isPlayerOp(player))
+        {
+            return;
+        }
+
         Scene scene = message.get(player.world);
 
         if (scene != null)

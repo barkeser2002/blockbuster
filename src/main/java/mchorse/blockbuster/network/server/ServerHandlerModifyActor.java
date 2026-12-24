@@ -1,5 +1,6 @@
 package mchorse.blockbuster.network.server;
 
+import mchorse.mclib.utils.OpHelper;
 import mchorse.blockbuster.common.entity.EntityActor;
 import mchorse.blockbuster.network.common.PacketModifyActor;
 import mchorse.mclib.network.ServerMessageHandler;
@@ -17,6 +18,11 @@ public class ServerHandlerModifyActor extends ServerMessageHandler<PacketModifyA
     @Override
     public void run(EntityPlayerMP player, PacketModifyActor message)
     {
+        if (!OpHelper.isPlayerOp(player))
+        {
+            return;
+        }
+
         Entity entity = player.world.getEntityByID(message.id);
 
         if (entity instanceof EntityActor)

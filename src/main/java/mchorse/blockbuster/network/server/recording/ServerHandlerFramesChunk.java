@@ -16,10 +16,21 @@ public class ServerHandlerFramesChunk extends ServerMessageHandler<PacketFramesC
     @Override
     public void run(EntityPlayerMP player, PacketFramesChunk message)
     {
+        /* Only the player whose recording has just ended may send its frames */
+        if (!player.getUniqueID().equals(CommonProxy.manager.awaiting.get(message.filename)))
+        {
+            return;
+        }
+
         Record serverRecord = CommonProxy.manager.records.get(message.filename);
         FrameChunk chunk = CommonProxy.manager.chunks.get(message.filename);
 
         if (serverRecord == null)
+        {
+            return;
+        }
+
+        if (message.count <= 0 || message.count > FrameChunk.MAX_CHUNKS || message.index < 0 || message.index >= (chunk == null ? message.count : chunk.count))
         {
             return;
         }
@@ -44,6 +55,7 @@ public class ServerHandlerFramesChunk extends ServerMessageHandler<PacketFramesC
                 serverRecord.fillMissingActions();
 
                 CommonProxy.manager.chunks.remove(message.filename);
+                CommonProxy.manager.awaiting.remove(message.filename);
             }
             catch (IOException e)
             {

@@ -31,6 +31,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 /**
  * Record manager
@@ -49,6 +50,11 @@ public class RecordManager
      * Incomplete chunk frame only records (for recording big records)
      */
     public Map<String, FrameChunk> chunks = new HashMap<String, FrameChunk>();
+
+    /**
+     * Players whose frames are awaited after their recording has ended, by record's filename
+     */
+    public Map<String, UUID> awaiting = new HashMap<String, UUID>();
 
     /**
      * Currently running record recorders (I have something to do about the
@@ -238,6 +244,12 @@ public class RecordManager
             {
                 CommonProxy.damage.restoreDamageControl(recorder, player.world);
 
+                if (!canceled)
+                {
+                    this.chunks.remove(filename);
+                    this.awaiting.put(filename, player.getUniqueID());
+                }
+
                 Dispatcher.sendTo(new PacketPlayerRecording(false, "", 0, canceled), (EntityPlayerMP) player);
             }
 
@@ -372,6 +384,7 @@ public class RecordManager
 
         this.records.clear();
         this.chunks.clear();
+        this.awaiting.clear();
         this.recorders.clear();
         this.players.clear();
     }

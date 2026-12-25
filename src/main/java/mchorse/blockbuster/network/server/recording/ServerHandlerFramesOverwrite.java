@@ -1,5 +1,6 @@
 package mchorse.blockbuster.network.server.recording;
 
+import mchorse.mclib.utils.OpHelper;
 import mchorse.blockbuster.CommonProxy;
 import mchorse.blockbuster.network.Dispatcher;
 import mchorse.blockbuster.network.common.recording.PacketFramesOverwrite;
@@ -38,6 +39,12 @@ public class ServerHandlerFramesOverwrite extends ServerMessageHandler<PacketFra
         Record targetRecord;
         IKey answer = null;
         boolean status = false;
+
+        if (!OpHelper.isPlayerOp(entityPlayerMP))
+        {
+            this.sendAnswer(packet, entityPlayerMP, IKey.lang("blockbuster.gui.director.rotation_filter.record_save_error"), false);
+            return;
+        }
 
         if (packet.frames.isEmpty())
         {

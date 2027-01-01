@@ -195,6 +195,19 @@ public class GunProps
         this.current.set(MorphUtils.copy(this.firingMorph));
     }
 
+    /**
+     * Morph editors change gun's morphs in place, while the held gun renders
+     * copies of those morphs, so the copies must be made again after editing
+     */
+    public void refreshMorphs()
+    {
+        this.setCurrent(MorphUtils.copy(this.defaultMorph));
+        this.setHandsMorph(MorphUtils.copy(this.handsMorph));
+        this.setCurrentZoomOverlay(MorphUtils.copy(this.zoomOverlayMorph));
+        this.setInventoryMorph(MorphUtils.copy(this.inventoryMorph));
+        this.setCrosshairMorph(MorphUtils.copy(this.crosshairMorph));
+    }
+
     @SideOnly(Side.CLIENT)
     public void createEntity()
     {

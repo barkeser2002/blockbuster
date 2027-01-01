@@ -1,3 +1,13 @@
+## Version 2.7.4
+
+İstemci ve sunucu aynı sürümde olmalıdır.
+
+**Düzeltmeler**
+
+* Sunucuyla bağlantı kopunca ya da sunucudan çıkınca ekranda parçacık varsa oyunun çökmesi
+* Silah menüsünde düzenlenen görünümün, silah yere atılıp geri alınana kadar elde eski haliyle kalması
+* Ateşleme komutu olan silahla çok oyunculuda ateş edince istemci günlüğüne hata düşmesi
+
 ## Version 2.7.3
 
 Bu sürümden itibaren modun bakımı bu depoda yapılıyor. McLib `2.4.4` ve Metamorph `1.4.1` veya üstü gerekir, istemci ve sunucu aynı sürümde olmalıdır.

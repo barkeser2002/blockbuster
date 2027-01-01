@@ -295,7 +295,7 @@ public class ItemGun extends Item
 
             this.setThrowableHeading(player, pitch, yaw, 0, props.speed);
 
-            if (!props.fireCommand.isEmpty())
+            if (!world.isRemote && !props.fireCommand.isEmpty())
             {
                 player.getServer().commandManager.executeCommand(player, props.fireCommand);
             }
@@ -350,7 +350,7 @@ public class ItemGun extends Item
                 last = projectile;
             }
 
-            if (!props.fireCommand.isEmpty())
+            if (!world.isRemote && !props.fireCommand.isEmpty())
             {
                 player.getServer().commandManager.executeCommand(last, props.fireCommand);
             }

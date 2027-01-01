@@ -60,11 +60,15 @@ public class KeyboardHandler
     @SubscribeEvent
     public void onUserLogOut(ClientDisconnectionFromServerEvent event)
     {
-        ClientProxy.manager.reset();
-        ClientProxy.recordingOverlay.setVisible(false);
-        RenderingHandler.resetEmitters();
-
-        Minecraft.getMinecraft().addScheduledTask(StructureMorph::cleanUp);
+        /* This event is fired from the network thread, while the game's thread
+         * may be iterating over emitters and recordings */
+        Minecraft.getMinecraft().addScheduledTask(() ->
+        {
+            ClientProxy.manager.reset();
+            ClientProxy.recordingOverlay.setVisible(false);
+            RenderingHandler.resetEmitters();
+            StructureMorph.cleanUp();
+        });
     }
 
 

@@ -202,7 +202,7 @@ public class GuiGun extends GuiBase
         this.panel.registerPanel(this.transformOptions, IKey.lang("blockbuster.gui.gun.transforms"), Icons.POSE);
         this.panel.registerPanel(this.transformFirstPersonOptions, IKey.lang("blockbuster.gui.gun.transforms_first_person"), Icons.WRENCH);
 
-        this.morphs = new GuiCreativeMorphsMenu(mc, this::setMorph);
+        this.morphs = new GuiCreativeMorphsMenu(mc, this::setMorph).pickUponExit();
 
         /* Gun options */
         Area area = this.gunOptions.area;
@@ -781,8 +781,11 @@ public class GuiGun extends GuiBase
     @Override
     protected void closeScreen()
     {
+        this.morphs.finish();
+
         super.closeScreen();
 
+        this.props.refreshMorphs();
         this.props.storedDurability = (int) this.durability.value;
 
         Dispatcher.sendToServer(new PacketGunInfo(this.props.toNBT(), 0));

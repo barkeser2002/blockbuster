@@ -327,7 +327,18 @@ public class RenderingHandler
 
     public static void resetEmitters()
     {
+        for (BedrockEmitter emitter : emitters)
+        {
+            emitter.added = false;
+        }
+
+        for (BedrockEmitter emitter : emittersAdd)
+        {
+            emitter.added = false;
+        }
+
         emitters.clear();
+        emittersAdd.clear();
     }
 
     /**
